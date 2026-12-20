@@ -1,15 +1,22 @@
-"""The memory layer.
+"""The memory layer. Shared by all three sections of the demo.
 
-The rule: the agent never sees the table. For one exception it is handed two things, and only two.
+The rule, everywhere: the agent never sees the dataset. For one exception it is handed two
+things, and only two.
 
   1. the exception itself
-  2. how the same region's same break was dispositioned in an earlier quarter
+  2. how the same kind of break, on the same thing, was dispositioned before
 
-Everything else stays here. In this demo the store is a JSON file; in a real deployment it is a
-table, and the point does not change. The history is state, not prompt. The context an exception
-carries stays the same size whether the company has four regions or four hundred cost centres,
-the wording stays consistent from quarter to quarter because it is recalled rather than
-regenerated, and every automatic clear points back at a person who made that call once.
+"Before" means two different things depending on the problem, and both are in here:
+
+  across time    Netflix, where Q2's currency break is answered by what someone wrote in Q1
+  across peers   Austin, where one call on an expense line answers every other department
+                 that has the same line
+
+Everything else stays in the store. In a real deployment this is a table. The point does not
+change: the history is state, not prompt. The context an exception carries is the same size
+whether the book has forty lines or four hundred thousand, the wording stays consistent because
+it is recalled rather than written again, and every automatic clear points back at a named
+person who made that call once.
 """
 import json, os
 
@@ -34,28 +41,37 @@ def _save(db):
         json.dump(db, f, indent=2)
 
 
-def recall(region, break_type, before_period, limit=2):
-    """Only dispositions made in an EARLIER quarter. The agent cannot see its own future."""
-    hits = [d for d in _load()
-            if d["region"] == region and d["break_type"] == break_type
-            and d["period"] < before_period]
-    hits.sort(key=lambda d: d["period"], reverse=True)
-    return hits[:limit]
-
-
-def remember(region, break_type, period, resolution, resolved_by):
+def remember(section, scope, break_type, resolution, resolved_by, seq=None, where=None):
+    """scope is what the call is about: a region, an expense line, a payee.
+    seq orders dispositions in time so recall can refuse to look forward."""
     db = _load()
-    db.append({"region": region, "break_type": break_type, "period": period,
-               "resolution": resolution, "resolved_by": resolved_by})
+    db.append({"section": section, "scope": scope, "break_type": break_type,
+               "resolution": resolution, "resolved_by": resolved_by,
+               "seq": seq, "where": where})
     _save(db)
 
 
-def context_for(exc):
-    """The entire input one exception gets. Deliberately small."""
-    prior = recall(exc["region"], exc["type"], exc["period"])
+def recall(section, scope, break_type, before_seq=None, limit=2):
+    hits = [d for d in _load()
+            if d["section"] == section and d["scope"] == scope and d["break_type"] == break_type]
+    if before_seq is not None:
+        hits = [d for d in hits if d["seq"] is not None and d["seq"] < before_seq]
+    hits.sort(key=lambda d: (d["seq"] or ""), reverse=True)
+    return hits[:limit]
+
+
+def context_for(section, exc, scope, before_seq=None):
+    """The entire input one exception gets."""
+    prior = recall(section, scope, exc["type"], before_seq)
     return {
         "exception": exc,
-        "prior_dispositions": prior,
-        "note": "no earlier disposition for this region and break type" if not prior
+        "prior_dispositions": [
+            {k: v for k, v in d.items() if k != "section"} for d in prior
+        ],
+        "note": "nothing on record for this one" if not prior
                 else f"{len(prior)} earlier disposition(s), newest first",
     }
+
+
+def count():
+    return len(_load())

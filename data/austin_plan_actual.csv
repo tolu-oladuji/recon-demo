@@ -1,0 +1,1134 @@
+department,expense_line,budget,actual,source_lines
+AW - Reclaimed CIP,Trf to Reclaimed Water Fund,309231.00,0.00,1
+AW - Wastewater CIPs,Trf to Wastewater Operating Fund,13544667.00,9990163.62,2
+AW - Water CIPs,Trf to Water Operating Fund,21925630.00,20006546.49,2
+Austin Animal Services,Regular wages - full-time,8807111.00,6333033.67,9
+Austin Animal Services,Services-veterinary,3017736.27,1750565.25,10
+Austin Animal Services,Backcharged salary & fringes,250000.00,0.00,1
+Austin Animal Services,Drugs,475814.00,288126.29,1
+Austin Animal Services,Medical/dental supplies,443561.00,343101.97,2
+Austin Animal Services,Temporary employees,625252.00,724208.50,9
+Austin Animal Services,FICA tax,597420.00,539260.52,10
+Austin Animal Services,Food/storage for animals,493500.00,512236.23,2
+Austin Animal Services,Contribution to employees ret,1494514.00,1479829.40,10
+Austin Animal Services,Fleet-equip.preventative maint,250346.00,257890.10,1
+Austin Animal Services,CTM Support,987416.00,987416.00,1
+Austin Animal Services,Insurance-health/life/dental,2221658.00,2221658.00,9
+Austin Animal Services,Facilities Management Support,517273.00,517273.00,1
+Austin Animal Services,Interdepartmental Charges,1265232.00,1265232.00,1
+Austin Animal Services,Administrative Support,2711347.00,2711347.00,1
+"Austin Arts, Culture, Music & Entertainment",Services-other,15307474.00,540072.66,16
+"Austin Arts, Culture, Music & Entertainment",Grants to subrecipients,23682409.00,11074652.75,5
+"Austin Arts, Culture, Music & Entertainment",Advertising/publication,2765765.00,97282.19,11
+"Austin Arts, Culture, Music & Entertainment",Regular wages - full-time,7847068.00,5682708.66,19
+"Austin Arts, Culture, Music & Entertainment",Consultant-others,2300162.00,375871.00,5
+"Austin Arts, Culture, Music & Entertainment",Temporary employees,1778347.00,849190.45,12
+"Austin Arts, Culture, Music & Entertainment",Rental-real estate-office,632224.00,0.00,1
+"Austin Arts, Culture, Music & Entertainment",Intradeptl charges,315643.00,44722.92,1
+"Austin Arts, Culture, Music & Entertainment",Interdepartmental Charges,2771576.00,2887797.10,12
+"Austin Arts, Culture, Music & Entertainment",Contribution to employees ret,753435.00,658309.38,19
+"Austin Arts, Culture, Music & Entertainment",Chilled water service,272946.00,361980.87,1
+"Austin Arts, Culture, Music & Entertainment",FICA tax,601916.00,533410.75,19
+"Austin Arts, Culture, Music & Entertainment",Electric services,350737.00,293594.78,10
+"Austin Arts, Culture, Music & Entertainment",Services-security,292695.00,243276.89,11
+"Austin Arts, Culture, Music & Entertainment",Trf to Convention Center,632850.00,632850.00,1
+"Austin Arts, Culture, Music & Entertainment",Trf to PARD CIP Fund,8095000.00,8095000.00,1
+"Austin Arts, Culture, Music & Entertainment",Trf to Special Revenue Fund,2600000.00,2600000.00,1
+"Austin Arts, Culture, Music & Entertainment",Insurance-health/life/dental,1565818.00,1565818.00,19
+"Austin Arts, Culture, Music & Entertainment",Trf to GGCIP fund,380000.00,380000.00,1
+"Austin Arts, Culture, Music & Entertainment",Trf to Planning and Dev CIP,396640.00,396640.00,1
+Austin Aviation,Trf to Airport CIP Fund,196000000.00,275000000.00,2
+Austin Aviation,Trf to Airport Capital Fund,122221268.00,178122353.78,1
+Austin Aviation,Regular wages - full-time,62520607.00,43776025.95,33
+Austin Aviation,Services-other,20546648.00,15966756.73,17
+Austin Aviation,Temporary employees,7707518.00,5617211.69,24
+Austin Aviation,Trf to ABIA 95 D/S Fund,97329640.00,95525300.00,2
+Austin Aviation,Maintenance-computer software,2234677.00,801099.24,5
+Austin Aviation,Contribution to employees ret,12017954.00,11043625.51,34
+Austin Aviation,Services-janitorial,730000.00,1649026.79,1
+Austin Aviation,Maintenance-bridges/carouse,6432000.00,5551315.85,1
+Austin Aviation,Interest expense-notes,2000195.00,1141966.67,1
+Austin Aviation,Consultant-others,1378200.00,594993.64,7
+Austin Aviation,Consulting-information technology,1045000.00,337408.75,1
+Austin Aviation,Interdepartmental Charges,23859269.00,24517768.33,8
+Austin Aviation,Trf to Subordinate Obligation,2000000.00,1385269.40,1
+Austin Aviation,Maintenance-other equipment,3175315.00,3784497.76,12
+Austin Aviation,Services - Contractual Electrical,1062000.00,463826.27,1
+Austin Aviation,Garbage/refuse collection,1399050.00,843620.00,5
+Austin Aviation,Services-security,950000.00,510673.20,2
+Austin Aviation,FICA tax,4302345.00,3890260.06,34
+Austin Aviation,Maintenance-computer hardware,1558220.00,1166766.96,3
+Austin Aviation,Chemicals,501900.00,876853.37,10
+Austin Aviation,Shift differential,607787.00,235366.98,11
+Austin Aviation,Services-inspection,631450.00,307243.75,6
+Austin Aviation,Allowances/other pay,2555325.00,2247025.94,32
+Austin Aviation,General Liability Insurance,2414436.00,2117720.41,1
+Austin Aviation,Minor computer hardware,415000.00,134690.51,3
+Austin Aviation,Services-legal fees,412500.00,171255.92,1
+Austin Aviation,Government permits and fees,563050.00,369477.39,5
+Austin Aviation,Transportation-city veh fuel,576364.00,407337.69,2
+Austin Aviation,Maintenance-buildings,410221.00,250482.06,2
+Austin Aviation,Maintenance-chillers,823511.00,667821.83,1
+Austin Aviation,Household/cleaning supplies,1552000.00,1703984.60,14
+Austin Aviation,Services - Contracutal HVAC,310000.00,170402.97,1
+Austin Aviation,Inventory purchases,3750000.00,3614765.08,1
+Austin Aviation,Services-Software as a Service,2249367.00,2381985.00,4
+Austin Aviation,Electric services,4881000.00,5000426.23,4
+Austin Aviation,Holidays worked,638280.00,746291.84,15
+Austin Aviation,Overtime,1628000.00,1521711.84,18
+Austin Aviation,Advertising/publication,415000.00,313932.27,3
+Austin Aviation,Medicare tax,1028996.00,928601.75,34
+Austin Aviation,Services - Contractual General Trades,1338000.00,1420863.49,1
+Austin Aviation,Services-Credit Card Fees,2231000.00,2148260.40,3
+Austin Aviation,Wastewater service,573475.00,649326.18,4
+Austin Aviation,Trf to Airport Operating Fund,19706476.00,19781763.25,1
+Austin Aviation,Services - Fire Alarms,400000.00,327570.71,2
+Austin Aviation,Parts for equipment,365000.00,295534.82,4
+Austin Aviation,Drainage fee expense,2150483.00,2088755.82,4
+Austin Aviation,Gas/heating fuels,545550.00,500926.19,3
+Austin Aviation,Bridges/carousels,1020000.00,1059023.64,1
+Austin Aviation,Services-IT Installations,270000.00,233233.62,1
+Austin Aviation,Trf to Airport Operating Rsv,1813205.00,1839236.00,1
+Austin Aviation,Water service,549150.00,574793.58,4
+Austin Aviation,Small tools/minor equipment,835428.00,814278.40,23
+Austin Aviation,Transportation fee expense,300000.00,316827.93,1
+Austin Aviation,Wireless Communications-maint,305725.00,288973.93,1
+Austin Aviation,Stability pay,360700.00,372301.76,32
+Austin Aviation,Regional Radio System,660073.00,660073.00,1
+Austin Aviation,Accrued Payroll,309594.00,309594.00,1
+Austin Aviation,Insurance-health/life/dental,11280445.00,11280445.00,33
+Austin Aviation,CTECC Support,637819.00,637819.00,1
+Austin Aviation,Trf to CIP Mgm - CPM,3145379.00,3145379.00,1
+Austin Aviation,CTM Support,2954715.00,2954715.00,1
+Austin Aviation,Administrative Support,7654670.00,7654670.00,1
+Austin Aviation,Workers' Compensation,716569.00,716569.00,1
+Austin Capital Delivery Services,Regular wages - full-time,32205075.00,22748830.68,21
+Austin Capital Delivery Services,Temporary employees,3004180.00,934785.42,19
+Austin Capital Delivery Services,Services-IT staffing,1681750.00,68629.60,2
+Austin Capital Delivery Services,Services-engineering,1092468.00,66762.21,2
+Austin Capital Delivery Services,Services-other,980210.00,2042.88,4
+Austin Capital Delivery Services,Contribution to employees ret,6376890.00,5859769.75,22
+Austin Capital Delivery Services,Services-construction contr,500000.00,0.00,1
+Austin Capital Delivery Services,FICA tax,2209544.00,1822357.43,24
+Austin Capital Delivery Services,Services-Software as a Service,393619.00,113675.89,2
+Austin Capital Delivery Services,Computer Software,279250.00,0.00,3
+Austin Capital Delivery Services,Maintenance-computer software,369004.00,98392.23,7
+Austin Capital Delivery Services,Educational travel,333800.00,72188.76,22
+Austin Capital Delivery Services,Consultant-others,323558.99,87395.66,6
+Austin Capital Delivery Services,Overtime,847000.00,1046918.88,7
+Austin Capital Delivery Services,Seminar/training fees,285130.00,104147.04,22
+Austin Capital Delivery Services,Medicare tax,518849.00,427537.87,24
+Austin Capital Delivery Services,Minor computer hardware,421707.00,374419.48,15
+Austin Capital Delivery Services,Insurance-health/life/dental,4926998.00,4926998.00,21
+Austin Capital Delivery Services,CTM Support,2197086.00,2197086.00,1
+Austin Capital Delivery Services,Administrative Support,2132100.00,2132100.00,1
+Austin Capital Delivery Services,Workers' Compensation,337933.00,337933.00,1
+Austin Capital Delivery Services,Trf to Capital DS CIP (D6007),3230000.00,3230000.00,1
+Austin City Attorney's Office,Authorized budget,6801000.00,0.00,1
+Austin City Attorney's Office,Regular wages - full-time,14016242.00,10982445.70,9
+Austin City Attorney's Office,Temporary employees,623027.00,80380.17,3
+Austin City Attorney's Office,Contribution to employees ret,2684784.00,2542240.89,10
+Austin City Attorney's Office,FICA tax,894127.00,789582.16,9
+Austin City Attorney's Office,Facilities Management Support,1066961.00,1066961.00,1
+Austin City Attorney's Office,Administrative Support,363000.00,363000.00,2
+Austin City Attorney's Office,Insurance-health/life/dental,1918332.00,1918332.00,9
+Austin City Attorney's Office,CTM Support,929569.00,929569.00,1
+Austin City Auditor's Office,Regular wages - full-time,3073803.00,2359587.43,3
+Austin City Auditor's Office,Services-other,278034.00,442329.39,3
+Austin City Auditor's Office,Contribution to employees ret,594225.00,564560.91,4
+Austin City Auditor's Office,Insurance-health/life/dental,475484.00,475484.00,3
+Austin City Clerk's Office,Services-other,2393959.00,1142673.77,3
+Austin City Clerk's Office,Regular wages - full-time,2622505.00,2012074.55,2
+Austin City Clerk's Office,Backcharged salary & fringes,309245.00,0.00,2
+Austin City Clerk's Office,Contribution to employees ret,515578.00,491883.85,3
+Austin City Clerk's Office,Facilities Management Support,381323.00,381323.00,1
+Austin City Clerk's Office,CTM Support,550570.00,550570.00,1
+Austin City Clerk's Office,Insurance-health/life/dental,475484.00,475484.00,2
+Austin Convention Center,Trf to ACCD HOT D/S Fund,26807801.00,10708400.00,2
+Austin Convention Center,Services-PID contract expense,27878795.00,20389595.08,1
+Austin Convention Center,Regular wages - full-time,20594177.00,14651592.79,28
+Austin Convention Center,Trf to Convention Center,68496708.00,71160997.00,1
+Austin Convention Center,Temporary employees,1658133.00,214925.57,11
+Austin Convention Center,Trf to PEC Operating Fund,17350014.00,16046978.70,3
+Austin Convention Center,Trf to Conv Ctr Capital Fund,34004187.00,34975445.00,3
+Austin Convention Center,Allowances/other pay,724653.00,0.00,27
+Austin Convention Center,Consulting-information technology,630000.00,13838.04,3
+Austin Convention Center,Maintenance-buildings,625500.00,21721.55,8
+Austin Convention Center,Services-security,790109.00,296346.39,7
+Austin Convention Center,Market Study Adjustment,389466.00,0.00,3
+Austin Convention Center,Services-Software as a Service,474600.00,96523.97,1
+Austin Convention Center,Maintenance-other equipment,1146900.00,1488725.40,8
+Austin Convention Center,Trf to PEC Garage Fund,1617118.00,1277595.00,1
+Austin Convention Center,Contribution to employees ret,4153031.00,3849217.29,31
+Austin Convention Center,Educational/promotional,664065.00,400662.03,11
+Austin Convention Center,Services-other,10329293.00,10588851.49,13
+Austin Convention Center,Advertising/publication,487061.00,249609.34,5
+Austin Convention Center,Shift differential,306177.00,70216.45,15
+Austin Convention Center,Electric services,828500.00,595827.07,6
+Austin Convention Center,Interdeptl-admin Conv Ctr/PEC,1412408.00,1598470.00,5
+Austin Convention Center,FICA tax,1390771.00,1206329.27,29
+Austin Convention Center,Trf to Live Music Fund,4562407.00,4736546.00,1
+Austin Convention Center,Trf to Historical Preservation Fund,4562407.00,4736546.00,1
+Austin Convention Center,Fire/Extend Coverage Insurance,352271.00,185135.03,6
+Austin Convention Center,Rental-other equipment,302023.00,146573.74,7
+Austin Convention Center,Telephone-base cost,302000.00,183643.31,5
+Austin Convention Center,Maintenance-computer software,624780.00,694882.31,6
+Austin Convention Center,Services-Credit Card Fees,271065.00,225835.10,4
+Austin Convention Center,Medicare tax,326938.00,283609.18,29
+Austin Convention Center,Trf to Town Lake Venue D/S Fnd,2531602.00,2500000.00,1
+Austin Convention Center,Interdeptl-other,363676.00,350289.47,3
+Austin Convention Center,Trf to GO Debt Service,331341.00,330540.00,1
+Austin Convention Center,Regional Radio System,420408.00,420408.00,1
+Austin Convention Center,Trf to CIP Mgm - CPM,772389.00,772389.00,1
+Austin Convention Center,Administrative Support,3133732.00,3133732.00,3
+Austin Convention Center,Trf to General Fund,942845.00,942845.00,1
+Austin Convention Center,Workers' Compensation,317046.00,317046.00,3
+Austin Convention Center,Trf to Tourism & Promotion Fnd,6568426.00,6568426.00,1
+Austin Convention Center,Trf to Conv Ctr CIP Fund,21858638.00,21858638.00,1
+Austin Convention Center,CTM Support,1131222.00,1131222.00,3
+Austin Convention Center,Trf to PID Fund,285000.00,285000.00,1
+Austin Convention Center,Insurance-health/life/dental,4410524.00,4410524.00,28
+Austin Convention Center,Trf to PARD CIP Fund,500000.00,500000.00,1
+Austin Convention Center CIPs,Trf to Debt Svs-Other Enterpr,7000000.00,7000000.00,1
+Austin Convention&Visitors Bur,Services-other,12913215.00,12913215.00,1
+Austin Development Services,Regular wages - full-time,52787301.00,38130713.59,51
+Austin Development Services,Temporary employees,2981980.00,1437316.79,22
+Austin Development Services,Services-other,1594798.00,570849.05,27
+Austin Development Services,Bad Debt Expense,1157156.00,370528.00,1
+Austin Development Services,Contribution to employees ret,10585091.00,9816891.23,53
+Austin Development Services,Interdepartmental Charges,3379585.00,2677909.32,6
+Austin Development Services,Printing/binding/photo/repr,1247183.00,558876.99,27
+Austin Development Services,FICA tax,3483885.00,2986399.63,51
+Austin Development Services,Minor computer hardware,624021.00,214914.06,26
+Austin Development Services,Educational travel,492846.00,87639.53,40
+Austin Development Services,Seminar/training fees,639391.00,270162.22,49
+Austin Development Services,Replacement Vehicles,250000.00,0.00,1
+Austin Development Services,Consulting-information technology,1961856.00,1769376.50,1
+Austin Development Services,Services-vacant lot clearing,325000.00,134486.73,2
+Austin Development Services,Fleet-equip.preventative maint,1095059.00,931788.20,2
+Austin Development Services,Services-testing,500000.00,352406.89,1
+Austin Development Services,Overtime,479198.00,601930.12,22
+Austin Development Services,Medicare tax,815887.00,698813.10,51
+Austin Development Services,Telephone-cellular phones,363771.00,259298.19,9
+Austin Development Services,Software,1962179.00,1865632.19,24
+Austin Development Services,Transportation-city veh fuel,503212.00,412362.12,2
+Austin Development Services,Stability pay,398600.00,416147.26,51
+Austin Development Services,Administrative Support,7786822.00,7786822.00,2
+Austin Development Services,Accrued Payroll,267185.00,267185.00,2
+Austin Development Services,Utility Billing System Support,2569947.00,2569947.00,1
+Austin Development Services,Insurance-health/life/dental,9624454.00,9624454.00,51
+Austin Development Services,CTM Support,4488583.00,4488583.00,2
+Austin Development Services,Workers' Compensation,670511.00,670511.00,2
+Austin Development Services,Facilities Management Support,3022808.00,3022808.00,2
+Austin Economic Development,Grants to subrecipients,13470093.00,6473325.74,6
+Austin Economic Development,Services-other,4069784.00,170266.72,10
+Austin Economic Development,Regular wages - full-time,5800821.00,4130893.61,13
+Austin Economic Development,Miscellaneous expense,1349030.00,106220.75,3
+Austin Economic Development,Services-PID contract expense,322000.00,21358.00,1
+Austin Economic Development,Consultant-others,322766.00,51519.50,6
+Austin Economic Development,Rental-real estate-office,412978.00,260288.25,2
+Austin Economic Development,Contribution to employees ret,1304553.00,1200745.87,14
+Austin Economic Development,Temporary employees,518077.00,431560.47,6
+Austin Economic Development,FICA tax,412303.00,351983.50,13
+Austin Economic Development,Seasonal employees,322843.00,295173.00,1
+Austin Economic Development,Administrative Support,2773036.00,2773036.00,1
+Austin Economic Development,Insurance-health/life/dental,983760.00,983760.00,13
+Austin Economic Development,CTM Support,763392.00,763392.00,1
+Austin Economic Development,Trf to Mueller Local Gov Corp,993200.00,993200.00,1
+Austin Economic Development,Trf to Econ Incentive Rsv Fund,1311378.00,1311378.00,1
+Austin Economic Development,Facilities Management Support,601926.00,601926.00,2
+Austin Economic Development,Trf to HUD Sec 108 Debt Svc,395350.00,395350.00,1
+Austin Energy,Regular wages - full-time,205537815.00,153923972.53,173
+Austin Energy,Interdeptl-council priorities,18649550.00,50000.00,2
+Austin Energy,Maintenance-computer software,26137203.00,16341835.16,40
+Austin Energy,Services-other,26800556.00,17328719.51,44
+Austin Energy,Interdepartmental Charges,7154204.00,14223855.32,7
+Austin Energy,Services-engineering,9587161.00,4188376.82,19
+Austin Energy,Consultant-others,10722084.00,5585751.79,23
+Austin Energy,Services-Platform as a Service,7222854.00,2518748.24,5
+Austin Energy,Bad Debt Expense,9000000.00,4434514.22,1
+Austin Energy,STP-operating expense,71414960.00,66983790.17,3
+Austin Energy,Services-temporary employme,16656368.00,12373353.40,5
+Austin Energy,Services-construction contr,33019762.00,29045489.68,12
+Austin Energy,Consulting-information technology,13514080.00,9884020.76,17
+Austin Energy,Fayette operating expense,48616000.00,45640716.45,1
+Austin Energy,Services-IT staffing,14358612.00,11428436.95,26
+Austin Energy,Transmission Cost of Service,207041178.00,209576985.62,1
+Austin Energy,Overtime,13297658.00,15462081.72,84
+Austin Energy,Subscriptions,8057849.00,5899371.71,46
+Austin Energy,Services-Software as a Service,6143998.00,4086993.24,20
+Austin Energy,Contribution to employees ret,40037291.00,38001434.71,174
+Austin Energy,Maintenance-gas turbines,2975000.00,1188015.78,2
+Austin Energy,Grants to subrecipients,10860000.00,9088106.77,8
+Austin Energy,Maintenance-computer hardware,11503309.00,9819459.09,12
+Austin Energy,Commercial paper interest,6778613.00,5135995.47,1
+Austin Energy,Inventory purchases,3825000.00,2381741.79,3
+Austin Energy,Maintenance-aux gen equipment,1716486.00,480879.46,3
+Austin Energy,Insurance-boiler/dwelling,4807842.00,3592058.38,1
+Austin Energy,Services-security,8379511.00,7302472.51,1
+Austin Energy,Commercial paper admin exp,782277.00,1825738.29,2
+Austin Energy,Temporary employees,6522011.00,5526341.59,56
+Austin Energy,Telephone-cellular phones,1569882.00,582310.29,3
+Austin Energy,Rental-vehicles/buses,11993096.00,11071571.55,2
+Austin Energy,Services-Infrastructure as a Service,1832580.00,984541.96,3
+Austin Energy,Maintenance-turbine/generator,5900000.00,6718057.18,2
+Austin Energy,Maintenance-grounds,1233600.00,418527.94,7
+Austin Energy,Market Study Adjustment,798005.00,0.00,1
+Austin Energy,Maintenance-buildings,869938.00,137850.09,5
+Austin Energy,Safety equipment,2095618.00,1365270.16,64
+Austin Energy,Minor computer hardware,1111098.00,383347.40,53
+Austin Energy,Services - Contractual General Trades,2400000.00,1728630.22,2
+Austin Energy,Services-janitorial,1835000.00,1217735.82,2
+Austin Energy,Services-collection costs,1024000.00,409368.78,1
+Austin Energy,Maintenance-other equipment,1025097.00,414369.03,24
+Austin Energy,Software,562428.00,36349.28,27
+Austin Energy,Office furnishings,250000.00,759480.85,1
+Austin Energy,Services-legal fees,580000.00,86160.22,2
+Austin Energy,Indirect costs-FMC 74-4,31521693.00,31055478.23,28
+Austin Energy,Advertising/publication,1919992.00,1496073.24,8
+Austin Energy,Consultant-engineering,427000.00,12949.14,4
+Austin Energy,Memberships,1706904.00,1303477.99,80
+Austin Energy,Services-survey,377211.00,0.00,2
+Austin Energy,Rental-other equipment,702500.00,338061.14,11
+Austin Energy,Trf to Util D/S Separate Lien,188084413.00,187730426.33,1
+Austin Energy,Fleet-equip.preventative maint,3051118.00,2701582.93,58
+Austin Energy,Shift differential,363747.00,44756.97,5
+Austin Energy,Educational/promotional,619504.00,312243.55,38
+Austin Energy,Maintenance-chillers,385000.00,87313.68,2
+Austin Energy,Compensation Adjustment,282581.00,0.00,1
+Austin Energy,Services - Fire Alarms,350000.00,70728.18,1
+Austin Energy,FICA tax,13130657.00,12860977.73,174
+Austin Energy,Services-architectural,500000.00,249142.08,1
+Austin Energy,Liability insurance premium,3717849.00,3964092.52,1
+Austin Energy,Telephone-base cost,580600.00,360650.64,4
+Austin Energy,Government permits and fees,308310.00,115516.98,11
+Austin Energy,Garbage/refuse collection,387050.00,198284.46,5
+Austin Energy,Electric services,2287241.00,2119807.36,9
+Austin Energy,Services-auditing,583650.00,420928.38,1
+Austin Energy,Professional registration,267856.00,121004.70,79
+Austin Energy,Services-testing,325350.00,186099.71,13
+Austin Energy,Rental-copy machines,475000.00,340439.61,1
+Austin Energy,Services-hazardous mat disp,795000.00,664307.81,3
+Austin Energy,On call hours,694326.00,564142.62,28
+Austin Energy,Elctrcal conductors-hardware,671362.00,794516.68,13
+Austin Energy,Rental-heavy equipment,771000.00,888702.23,12
+Austin Energy,Water service,2340440.00,2436793.62,5
+Austin Energy,Luminaires & streetlight equip,276750.00,372842.17,4
+Austin Energy,Fleet-equip.unsched. repairs,365000.00,269808.92,8
+Austin Energy,General Liability Insurance,624689.00,533278.59,1
+Austin Energy,Postage,2411430.00,2495999.95,8
+Austin Energy,Maintenance-boilers,480000.00,396201.80,2
+Austin Energy,Call back time,3091000.00,3172521.55,16
+Austin Energy,Franchise Fees - Rights of Way,1600000.00,1675759.35,1
+Austin Energy,Clothing/clothing material,325193.00,255675.97,89
+Austin Energy,Drainage fee expense,622900.00,688051.65,6
+Austin Energy,Small tools/minor equipment,1403518.00,1463870.13,74
+Austin Energy,Office supplies,255231.00,198565.81,107
+Austin Energy,Medicare tax,3108573.00,3059088.60,174
+Austin Energy,Services-Prepared Food and Catering,330250.00,282451.10,103
+Austin Energy,Decommissioning expense-STP,5000000.00,4960652.00,1
+Austin Energy,Chilled water service,500000.00,464406.20,1
+Austin Energy,Stability pay,1462100.00,1436600.00,169
+Austin Energy,Toll Road - Tx Tag,250000.00,226526.30,1
+Austin Energy,Elctrcal conductors-wire&cable,313790.00,290423.26,18
+Austin Energy,Holidays worked,296900.00,313615.75,16
+Austin Energy,Phone allowance,781440.00,797983.17,153
+Austin Energy,Rental-real estate-office,1017475.00,1002811.99,2
+Austin Energy,Electrical/lighting,323475.00,333018.55,21
+Austin Energy,Transportation-city veh fuel,1374929.00,1366154.89,49
+Austin Energy,Services-inspection,409000.00,413885.28,5
+Austin Energy,Rental-computer hardware,1874709.00,1871360.81,1
+Austin Energy,Printing/binding/photo/repr,392807.00,390986.85,40
+Austin Energy,Trf to Electric CIP Fund,123506220.00,123506220.48,1
+Austin Energy,Trf to General Fund,139000000.00,139000000.00,1
+Austin Energy,Insurance-health/life/dental,31496716.00,31496716.00,173
+Austin Energy,Facilities Management Support,418521.00,418521.00,1
+Austin Energy,Trf to Economic Development,10574338.00,10574338.00,1
+Austin Energy,CTM Support,13269540.00,13269540.00,1
+Austin Energy,Workers' Compensation,2071516.00,2071516.00,1
+Austin Energy,Regional Radio System,1228410.00,1228410.00,1
+Austin Energy,Decommissioning exp-NonNuclear,6000000.00,6000000.00,1
+Austin Energy,Trf to Vol Utility Asst (7160),2200000.00,2200000.00,1
+Austin Energy,Administrative Support,42110265.00,42110265.00,1
+Austin Energy,Trf to CIP Mgm - CPM,320436.00,320436.00,1
+Austin Energy,Accrued Payroll,1093830.00,1093830.00,1
+Austin Energy CIPs,Trf to Electric CIP Fund,223938407.00,166290000.00,1
+Austin Facilities Management,Regular wages - full-time,21050580.00,14513663.01,30
+Austin Facilities Management,Maintenance-buildings,6278869.00,2784122.05,22
+Austin Facilities Management,Trf to Facilities Mgmt Fund,5144806.00,3297271.84,5
+Austin Facilities Management,Services-other,1796850.00,299854.30,18
+Austin Facilities Management,Electric services,5024580.00,3897313.36,17
+Austin Facilities Management,Taxes-city owned property,1000000.00,0.00,1
+Austin Facilities Management,Maintenance-grounds,1820000.00,987775.47,20
+Austin Facilities Management,Water service,1032750.00,316278.93,17
+Austin Facilities Management,Services - Contractual General Trades,1176890.00,478788.31,16
+Austin Facilities Management,Maintenance-other equipment,698932.00,1356855.35,21
+Austin Facilities Management,Services - Contracutal HVAC,2671062.00,2211647.08,19
+Austin Facilities Management,Market Study Adjustment,446064.00,0.00,1
+Austin Facilities Management,Contribution to employees ret,3996161.00,3554911.34,31
+Austin Facilities Management,Services - Contractual Electrical,636292.00,195199.31,17
+Austin Facilities Management,Services-janitorial,2092584.00,1829516.10,11
+Austin Facilities Management,Grants to subrecipients,300000.00,100516.37,1
+Austin Facilities Management,Household/cleaning supplies,695500.00,497030.87,7
+Austin Facilities Management,Gas/heating fuels,265000.00,114344.59,7
+Austin Facilities Management,Trf to Building Svcs CIP Fund,1092450.00,950000.00,2
+Austin Facilities Management,Drainage fee expense,381500.00,258027.02,14
+Austin Facilities Management,Services - Fire Alarms,745640.00,625684.36,18
+Austin Facilities Management,Trf to GO Debt Service,2381470.00,2273882.00,1
+Austin Facilities Management,Wastewater service,270250.00,172498.75,14
+Austin Facilities Management,FICA tax,1354290.00,1279779.46,30
+Austin Facilities Management,Overtime,251938.00,185751.70,2
+Austin Facilities Management,Regular wages - part-time,382055.00,433005.50,4
+Austin Facilities Management,Chilled water service,281775.00,252543.23,1
+Austin Facilities Management,Medicare tax,316971.00,299584.52,30
+Austin Facilities Management,Garbage/refuse collection,285300.00,271929.81,16
+Austin Facilities Management,Services-security,1776215.00,1782090.12,9
+Austin Facilities Management,CTM Support,1232605.00,1232605.00,1
+Austin Facilities Management,Insurance-health/life/dental,5295908.00,5295908.00,30
+Austin Financial Services,Services-PID contract expense,14703457.00,6819751.13,9
+Austin Financial Services,Regular wages - full-time,34115968.00,27130800.38,26
+Austin Financial Services,Trf to Other Enterprise DS Rsv,23643086.00,25396449.36,1
+Austin Financial Services,Rental-real estate-office,1794491.00,137091.87,5
+Austin Financial Services,Services-auditing,1690407.00,339202.00,1
+Austin Financial Services,Consultant-others,1458470.00,319395.98,6
+Austin Financial Services,Services-other,8403528.00,7561141.53,18
+Austin Financial Services,Services-Software as a Service,7624407.00,6928205.35,3
+Austin Financial Services,Services-Appraisal Districts,5836188.00,6472395.88,1
+Austin Financial Services,Services-legal fees,399539.00,877995.39,7
+Austin Financial Services,Redemption of principal-gen,4795483.00,4335000.00,1
+Austin Financial Services,Interest-general,460483.00,920965.02,1
+Austin Financial Services,Maintenance-grounds,424000.00,68146.00,3
+Austin Financial Services,Consultant-financial,587207.00,238287.95,2
+Austin Financial Services,Trf to Mueller Local Gov Corp,13896782.00,13550746.21,1
+Austin Financial Services,Contribution to employees ret,6945581.00,6651465.29,27
+Austin Financial Services,Temporary employees,928553.00,651848.34,11
+Austin Financial Services,Maintenance-computer software,2305053.00,2544036.43,8
+Austin Financial Services,Other Equipment,1437000.00,1222388.76,2
+Austin Financial Services,Services-appraisal,288307.00,73735.00,3
+Austin Financial Services,Seminar/training fees,307059.00,103853.65,23
+Austin Financial Services,FICA tax,2173054.00,2008453.44,26
+Austin Financial Services,Interdepartmental Charges,1215578.00,1096849.50,11
+Austin Financial Services,Services-collection costs,633982.00,747173.66,6
+Austin Financial Services,Trf to GO Debt Service,11775307.00,11677276.00,2
+Austin Financial Services,Medicare tax,511447.00,473908.35,26
+Austin Financial Services,Parking costs,415282.00,431660.00,4
+Austin Financial Services,Insurance-health/life/dental,5386086.00,5385455.38,26
+Austin Financial Services,Facilities Management Support,2295783.00,2295783.00,2
+Austin Financial Services,Grants to subrecipients,2500000.00,2500000.00,1
+Austin Financial Services,CTM Support,4042339.00,4042339.00,1
+Austin Fire,Regular wages - Civil Services,128803704.00,96554514.25,20
+Austin Fire,Regular wages - full-time,16292755.00,10557328.97,20
+Austin Fire,Compensation Adjustment,5272699.00,0.00,2
+Austin Fire,Overtime - Civil Service,10201161.00,14471756.60,17
+Austin Fire,Facilities Management Support,2918445.00,1173127.00,2
+Austin Fire,Contribution to firefighter rt,31239239.00,30099307.83,21
+Austin Fire,Safety equipment,1856270.00,940541.71,3
+Austin Fire,Services-other,2827102.00,2235663.28,19
+Austin Fire,Other Equipment,470051.00,87177.61,4
+Austin Fire,Software,337364.00,0.00,2
+Austin Fire,Assignment pay,882000.00,1216971.14,13
+Austin Fire,Seminar/training fees,415117.00,124453.60,16
+Austin Fire,Maintenance-other equipment,489313.00,199248.46,11
+Austin Fire,Medicare tax,2133109.00,2362862.16,28
+Austin Fire,Higher class pay,1210606.00,1008291.41,7
+Austin Fire,Longevity pay-civil service,1608100.00,1420163.52,20
+Austin Fire,Medical/dental supplies,471209.00,285859.40,5
+Austin Fire,Indirect costs-FMC 74-4,1067199.00,910055.12,1
+Austin Fire,Terminal pay,1988709.00,1839432.80,2
+Austin Fire,Fleet-equip.preventative maint,5917142.00,5777565.76,18
+Austin Fire,Clothing/clothing material,1015095.00,883379.61,7
+Austin Fire,Small tools/minor equipment,1631610.00,1524037.80,25
+Austin Fire,Contribution to employees ret,2617892.00,2513719.13,20
+Austin Fire,Transportation-city veh fuel,1109829.00,1042757.62,18
+Austin Fire,Educational incentive pay,1189200.00,1147800.37,19
+Austin Fire,Interdepartmental Charges,387613.00,359218.51,2
+Austin Fire,FICA tax,838134.00,819627.80,20
+Austin Fire,Household/cleaning supplies,523080.00,537580.69,7
+Austin Fire,Bilingual Pay,398400.00,399159.23,19
+Austin Fire,Workers' Compensation,1618439.00,1618439.00,1
+Austin Fire,Administrative Support,17946590.00,17946590.00,1
+Austin Fire,Wireless Communications-maint,478120.00,478120.00,1
+Austin Fire,Regional Radio System,1722002.00,1722002.00,1
+Austin Fire,Insurance-health/life/dental,24134912.00,24134912.00,27
+Austin Fire,Trf to CIP Mgm - CPM,894751.00,894751.00,1
+Austin Fire,CTECC Support,4540614.00,4540614.00,1
+Austin Fire,Accrued Payroll,1009598.00,1009598.00,1
+Austin Fire,CTM Support,6661779.00,6661779.00,1
+Austin Fleet Mobility Services,Regular wages - full-time,20126155.00,13975367.70,30
+Austin Fleet Mobility Services,Maintenance-vehicles,4713410.00,6773950.72,13
+Austin Fleet Mobility Services,Backcharged salary & fringes,1620190.00,0.00,1
+Austin Fleet Mobility Services,Parts for vehicles,13809306.00,15336267.78,8
+Austin Fleet Mobility Services,Temporary employees,2160948.00,907277.95,14
+Austin Fleet Mobility Services,Gasoline/oil/grease,16927853.00,17509109.71,1
+Austin Fleet Mobility Services,Services-other,816765.00,319224.87,13
+Austin Fleet Mobility Services,Contribution to employees ret,3808549.00,3480038.09,31
+Austin Fleet Mobility Services,Overtime,627458.00,955192.60,19
+Austin Fleet Mobility Services,Fleet-equip. accident repairs,1700000.00,2000641.94,1
+Austin Fleet Mobility Services,Maintenance-computer software,2174845.00,1881080.92,3
+Austin Fleet Mobility Services,FICA tax,1387475.00,1216248.80,30
+Austin Fleet Mobility Services,Rental-vehicles/buses,1463614.00,1293451.66,1
+Austin Fleet Mobility Services,Electric services,288746.00,184060.10,9
+Austin Fleet Mobility Services,Maintenance-other equipment,692279.00,599769.11,10
+Austin Fleet Mobility Services,Medicare tax,324975.00,284970.80,30
+Austin Fleet Mobility Services,Insurance-health/life/dental,4303950.00,4303950.00,30
+Austin Fleet Mobility Services,Workers' Compensation,269383.00,269383.00,1
+Austin Fleet Mobility Services,Trf to Fleet Services CIP Fund,2173500.00,2173500.00,1
+Austin Fleet Mobility Services,CTM Support,1772311.00,1772311.00,1
+Austin Forensic Science,Services-other,2642116.00,96485.88,10
+Austin Forensic Science,Regular wages - full-time,7410379.00,5762297.59,11
+Austin Forensic Science,Maintenance-computer software,419171.00,71409.44,2
+Austin Forensic Science,Maintenance-other equipment,423486.00,340333.40,10
+Austin Forensic Science,Contribution to employees ret,1433254.00,1382910.64,12
+Austin Forensic Science,Electric services,418589.00,397542.39,1
+Austin Forensic Science,FICA tax,468885.00,458951.15,11
+Austin Forensic Science,Insurance-health/life/dental,1475640.00,1475640.00,11
+Austin Homeless Strategies & Operations,Grants to subrecipients,15718213.00,2660990.31,5
+Austin Homeless Strategies & Operations,Regular wages - full-time,3054498.00,2022596.77,5
+Austin Homeless Strategies & Operations,Contribution to employees ret,472990.00,422863.90,6
+Austin Homeless Strategies & Operations,Insurance-health/life/dental,573860.00,573860.00,5
+Austin Housing,Grants to subrecipients,40135836.00,2954388.45,5
+Austin Housing,Regular wages - full-time,8053308.00,6242131.09,6
+Austin Housing,Consultant-others,792400.00,-3181.35,2
+Austin Housing,Services-other,511533.00,1661.13,1
+Austin Housing,Backcharged salary & fringes,508666.00,0.00,1
+Austin Housing,Indirect costs-FMC 74-4,570000.00,455938.82,1
+Austin Housing,Contribution to employees ret,1558733.00,1478890.02,7
+Austin Housing,FICA tax,507202.00,458192.75,6
+Austin Housing,Rental-real estate-office,1145224.00,1135754.00,1
+Austin Housing,CTM Support,589575.00,589575.00,1
+Austin Housing,Trf to Housing CIP Fund,3423356.00,3423356.00,1
+Austin Housing,Administrative Support,2398163.00,2398163.00,1
+Austin Housing,Insurance-health/life/dental,1377264.00,1377264.00,6
+Austin Human Resources,Medical Claims,213658821.00,239810722.75,7
+Austin Human Resources,Regular wages - full-time,16122050.00,12266902.08,19
+Austin Human Resources,Weekly payments,8442128.00,5660674.25,2
+Austin Human Resources,Child care program costs,2500000.00,4520216.44,1
+Austin Human Resources,Dental claims,14854374.00,16838461.12,2
+Austin Human Resources,Consultant-benefits/compensat,2550000.00,967179.98,3
+Austin Human Resources,Wellness prgrm- Workers comp medical,1807282.00,388483.54,2
+Austin Human Resources,Prescription plan,88055938.00,89360007.16,6
+Austin Human Resources,Fire/Extend Coverage Insurance,4114274.00,2882667.83,1
+Austin Human Resources,Medical/dental supplies,1631657.00,495991.03,1
+Austin Human Resources,Services-chiropractic,1350923.00,257581.88,1
+Austin Human Resources,Allowances/other pay,973129.00,0.00,1
+Austin Human Resources,Stop loss fee-health insura,6771464.00,7672332.49,6
+Austin Human Resources,Services-legal fees,1056591.00,267568.99,4
+Austin Human Resources,Miscellaneous expense,1491170.00,772030.34,2
+Austin Human Resources,Payments to survivors,1426288.00,733762.14,1
+Austin Human Resources,Services-benefits management,12164321.00,11528671.27,11
+Austin Human Resources,Services-actuary,2485400.00,1912155.22,1
+Austin Human Resources,Services-investigations,529300.00,4659.02,1
+Austin Human Resources,Compensation Adjustment,500000.00,0.00,1
+Austin Human Resources,Temporary employees,540845.00,89579.69,6
+Austin Human Resources,Claims accrual - FSD only,270977.00,-176193.00,1
+Austin Human Resources,Services-hospital outpatient,824492.00,1210880.86,1
+Austin Human Resources,CDHP Contribution,4725641.00,4361124.63,2
+Austin Human Resources,Supplemental life ins premiums,6905589.00,7267235.62,1
+Austin Human Resources,Services-medical/surgical,4388273.00,4033638.04,2
+Austin Human Resources,Medicare Advantage Premiums,10318975.00,10598971.68,1
+Austin Human Resources,Contribution to employees ret,2921373.00,2739013.87,20
+Austin Human Resources,Federal unemployment tax co,400000.00,230413.02,1
+Austin Human Resources,WC terminal payments,255290.00,118373.25,1
+Austin Human Resources,Rental-real estate-office,312487.00,176517.05,3
+Austin Human Resources,FICA tax,1041027.00,909561.43,20
+Austin Human Resources,Services-other,288272.00,171959.21,7
+Austin Human Resources,Services-physical therapy,1273520.00,1163247.14,1
+Austin Human Resources,Training-city wide,495000.00,418371.39,2
+Austin Human Resources,Drugs,563425.00,505392.54,1
+Austin Human Resources,Life insurance premiums,934777.00,990823.42,2
+Austin Human Resources,Long-term disability premiums,2610178.00,2584280.01,1
+Austin Human Resources,Vision Program Services,1431480.00,1405608.60,2
+Austin Human Resources,Consultant-others,1525000.00,1550514.00,3
+Austin Human Resources,Interdepartmental Charges,1291769.00,1272859.26,3
+Austin Human Resources,Services-legal fees benefit,1034422.00,1048384.46,1
+Austin Human Resources,Facilities Management Support,1001722.00,1001722.00,3
+Austin Human Resources,CTM Support,1536452.00,1536452.00,1
+Austin Human Resources,Administrative Support,3348085.00,3348085.00,2
+Austin Human Resources,Insurance-health/life/dental,2647954.00,2647954.00,19
+Austin Municipal Court,Regular wages - full-time,13116946.00,9512421.06,17
+Austin Municipal Court,Services-other,6587768.00,3546041.74,10
+Austin Municipal Court,Rental-real estate-office,3694353.00,2992080.24,1
+Austin Municipal Court,Services-security,1647859.00,1412450.55,3
+Austin Municipal Court,Contribution to employees ret,2669722.00,2509129.97,18
+Austin Municipal Court,Maintenance-computer software,524924.00,391876.89,3
+Austin Municipal Court,Insurance-health/life/dental,2746330.00,2647954.00,17
+Austin Municipal Court,FICA tax,835705.00,795472.50,18
+Austin Municipal Court,CTM Support,1397646.00,1397646.00,1
+Austin Municipal Court,Administrative Support,5616922.00,5616922.00,1
+Austin Parks & Recreation,Regular wages - full-time,54605982.00,39916528.49,92
+Austin Parks & Recreation,Services-other,9579842.00,4241432.66,120
+Austin Parks & Recreation,Temporary employees,11836902.00,7838376.00,78
+Austin Parks & Recreation,Vehicle/Motored Equipment,2230127.00,942336.47,9
+Austin Parks & Recreation,Market Study Adjustment,682577.00,0.00,2
+Austin Parks & Recreation,Contribution to employees ret,10909812.00,10256760.62,94
+Austin Parks & Recreation,FICA tax,4792014.00,4262318.62,92
+Austin Parks & Recreation,Seasonal employees,10326646.00,10831465.26,55
+Austin Parks & Recreation,Maintenance-buildings,1232366.00,787554.95,13
+Austin Parks & Recreation,Maintenance-grounds,386720.00,53882.62,13
+Austin Parks & Recreation,Agricultural/horticultural,897325.00,568609.32,36
+Austin Parks & Recreation,Recreational supplies,553706.00,874140.91,70
+Austin Parks & Recreation,Maintenance-other equipment,580800.00,289738.02,18
+Austin Parks & Recreation,Small tools/minor equipment,491109.00,766080.29,89
+Austin Parks & Recreation,Overtime,387888.00,611796.28,37
+Austin Parks & Recreation,Drainage fee expense,275802.00,466758.48,40
+Austin Parks & Recreation,Sand/gravel/stone,360850.00,172115.52,21
+Austin Parks & Recreation,Services-Credit Card Fees,285880.00,459794.75,38
+Austin Parks & Recreation,Electric services,1750871.00,1917493.58,53
+Austin Parks & Recreation,Software,346127.00,189157.18,44
+Austin Parks & Recreation,Water service,2518464.00,2674549.35,50
+Austin Parks & Recreation,Medicare tax,1122038.00,997769.56,92
+Austin Parks & Recreation,Fleet-equip.preventative maint,3000606.00,2890075.88,39
+Austin Parks & Recreation,Pipes and fittings,254349.00,351258.75,23
+Austin Parks & Recreation,Chemicals,465289.00,559244.81,20
+Austin Parks & Recreation,Inventory purchases,619762.00,704795.49,6
+Austin Parks & Recreation,Garbage/refuse collection,592351.00,508870.80,52
+Austin Parks & Recreation,Household/cleaning supplies,331805.00,411598.72,59
+Austin Parks & Recreation,Stability pay,556146.00,633939.15,90
+Austin Parks & Recreation,Indirect costs-FMC 74-4,347376.00,422317.00,4
+Austin Parks & Recreation,Services-Prepared Food and Catering,361391.00,300314.47,36
+Austin Parks & Recreation,Wastewater service,993324.00,1034618.68,42
+Austin Parks & Recreation,Transportation-city veh fuel,669980.00,641467.54,39
+Austin Parks & Recreation,Interdepartmental Charges,1301051.00,1326550.70,52
+Austin Parks & Recreation,Trf to PARD CIP Fund,6487540.00,6476083.00,8
+Austin Parks & Recreation,Rental-real estate-other,497664.00,497664.00,1
+Austin Parks & Recreation,CTM Support,5582435.00,5582435.00,2
+Austin Parks & Recreation,Administrative Support,9478920.00,9478920.00,2
+Austin Parks & Recreation,Trf to CIP Mgm - CPM,610449.00,610449.00,1
+Austin Parks & Recreation,Accrued Payroll,327439.00,327439.00,2
+Austin Parks & Recreation,Workers' Compensation,896514.00,896514.00,2
+Austin Parks & Recreation,Insurance-health/life/dental,13034820.00,13034820.00,92
+Austin Planning,Regular wages - full-time,6858521.00,5259860.20,11
+Austin Planning,Consultant-others,659000.00,120729.45,3
+Austin Planning,Services-other,251834.00,2312.00,4
+Austin Planning,Contribution to employees ret,1326163.00,1257776.71,12
+Austin Planning,Temporary employees,478236.00,410644.37,8
+Austin Planning,FICA tax,456314.00,408681.85,12
+Austin Planning,Trf to CTM CIP Fund,309760.00,292425.00,1
+Austin Planning,CTM Support,586115.00,586115.00,1
+Austin Planning,Insurance-health/life/dental,1147720.00,1147720.00,11
+Austin Planning,Facilities Management Support,358608.00,358608.00,1
+Austin Planning,Administrative Support,581607.00,581607.00,1
+Austin Planning CIPs,Trf to General Fund,1500000.00,1500000.00,1
+Austin Police,Regular wages - Civil Services,201572205.00,128766543.00,86
+Austin Police,Regular wages - full-time,45556121.00,33154290.82,62
+Austin Police,Overtime - Civil Service,26007937.00,34537489.00,77
+Austin Police,Terminal pay,6587617.00,388618.39,2
+Austin Police,Reimbursed overtime - paid,2522569.00,7350231.15,3
+Austin Police,Contribution to police ret,68109417.00,63638447.42,87
+Austin Police,Compensation Adjustment,2764359.00,0.00,3
+Austin Police,Seminar/training fees,1437570.00,189080.45,15
+Austin Police,FICA tax,17465942.00,16267784.61,114
+Austin Police,Contribution to employees ret,8179768.00,7024527.86,62
+Austin Police,Transportation-city veh fuel,3857306.00,2975461.30,20
+Austin Police,Services-other,2089695.00,1281199.44,67
+Austin Police,Maintenance-computer software,7290931.00,6544299.42,29
+Austin Police,Other Equipment,840602.00,164330.86,11
+Austin Police,Holidays worked,1738435.00,1062791.59,19
+Austin Police,Police supplies,994282.00,336345.77,30
+Austin Police,Call back time,530480.00,1105384.62,20
+Austin Police,Shift differential-Civil Serv,2713200.00,2277948.01,49
+Austin Police,Rental-real estate-office,712898.00,281296.38,6
+Austin Police,Small tools/minor equipment,1429476.00,1082341.75,93
+Austin Police,Educational travel,541154.00,202126.24,9
+Austin Police,Subscriptions,322267.00,6208.44,14
+Austin Police,Shift differential,474188.00,164846.14,9
+Austin Police,Backcharged salary & fringes,819932.00,514750.67,2
+Austin Police,Building/Remodel,300000.00,0.00,1
+Austin Police,Field training officer pay,683489.00,401446.61,13
+Austin Police,Stability pay,299500.00,575944.91,53
+Austin Police,Educational incentive pay,3442978.00,3212101.06,86
+Austin Police,Longevity pay-civil service,2034070.00,1823590.42,83
+Austin Police,Office supplies,333683.00,135006.85,65
+Austin Police,Explosives/blasting,895931.00,703640.97,6
+Austin Police,Services-Software as a Service,535764.00,346493.97,5
+Austin Police,Telephone-base cost,316189.00,138942.12,5
+Austin Police,Overtime,1368473.00,1522564.38,25
+Austin Police,Medicare tax,4098697.00,3951347.00,114
+Austin Police,Vehicle/Motored Equipment,412811.00,285110.15,4
+Austin Police,Fleet-equip.preventative maint,7852951.00,7737905.82,22
+Austin Police,Maintenance-other equipment,480712.00,367290.03,21
+Austin Police,Telephone-cellular phones,1136663.00,1040356.23,4
+Austin Police,Grants to subrecipients,331586.00,258354.24,3
+Austin Police,Clothing/clothing material,973733.00,1045641.89,20
+Austin Police,Bilingual Pay,762000.00,711523.85,71
+Austin Police,Interdepartmental Charges,5599820.00,5569130.00,5
+Austin Police,Services-medical/surgical,311456.00,284117.77,14
+Austin Police,Temporary employees,1853642.00,1858687.11,17
+Austin Police,Rental-copy machines,289721.00,289770.54,17
+Austin Police,CTM Support,16915607.00,16915607.00,1
+Austin Police,Wireless Communications-maint,1603887.00,1603887.00,1
+Austin Police,CTECC Support,15934091.00,15934091.00,1
+Austin Police,Insurance-health/life/dental,38546996.00,38546996.00,109
+Austin Police,Facilities Management Support,6294624.00,6294624.00,3
+Austin Police,Workers' Compensation,2635720.00,2635720.00,1
+Austin Police,Administrative Support,42137410.00,42137410.00,1
+Austin Police,Accrued Payroll,1748804.00,1748804.00,1
+Austin Police,Regional Radio System,5010807.00,5010807.00,1
+Austin Police,Liability Reserve,5001000.00,5001000.00,1
+Austin Public Health,Regular wages - full-time,25953838.00,19856329.27,47
+Austin Public Health,Backcharged salary & fringes,3635529.38,123440.84,9
+Austin Public Health,Contribution to employees ret,7256210.00,4712605.58,49
+Austin Public Health,Temporary employees,1813334.00,684870.65,26
+Austin Public Health,Medical/dental supplies,288695.00,774104.33,15
+Austin Public Health,Grant cost-support of other,2542204.00,2148281.20,9
+Austin Public Health,Grants to subrecipients,1414000.00,1057040.18,2
+Austin Public Health,Services-other,355676.00,7669.15,9
+Austin Public Health,Interdepartmental Charges,507983.00,192401.91,6
+Austin Public Health,Seasonal employees,736647.00,470691.00,4
+Austin Public Health,FICA tax,1800867.00,1556269.85,49
+Austin Public Health,Services-security,463547.00,593070.95,3
+Austin Public Health,Software,320720.00,195393.77,10
+Austin Public Health,Drugs,270171.00,154441.84,9
+Austin Public Health,Medicare tax,423273.00,366764.01,49
+Austin Public Health,Maintenance-computer software,324873.00,284316.88,5
+Austin Public Health,Fleet-equip.preventative maint,270552.00,234120.08,14
+Austin Public Health,CTM Support,5240252.00,5240252.00,1
+Austin Public Health,Facilities Management Support,1486040.00,1486040.00,1
+Austin Public Health,Workers' Compensation,335791.00,335791.00,1
+Austin Public Health,Trf to CIP Mgm - CPM,412409.00,412409.00,1
+Austin Public Health,Insurance-health/life/dental,5140146.00,5140146.00,47
+Austin Public Health,Administrative Support,10601374.00,10601374.00,1
+Austin Public Library,Regular wages - full-time,31741665.00,22041352.67,22
+Austin Public Library,Books-library,3687312.00,1836628.29,4
+Austin Public Library,Maintenance-computer hardware,1207390.00,184370.19,1
+Austin Public Library,Services-construction contr,1000000.00,160444.62,1
+Austin Public Library,Regular wages - part-time,523059.00,1215075.85,2
+Austin Public Library,Maintenance-buildings,1004488.00,428713.17,2
+Austin Public Library,Minor computer hardware,463058.00,13886.11,7
+Austin Public Library,Computer Hardware,440702.00,0.00,3
+Austin Public Library,Maintenance-computer software,658444.00,229186.45,1
+Austin Public Library,Educational/promotional,701725.00,286436.76,10
+Austin Public Library,Temporary employees,479577.00,83093.66,3
+Austin Public Library,Contribution to employees ret,6155826.00,5796890.11,23
+Austin Public Library,Backcharged salary & fringes,313600.00,0.00,3
+Austin Public Library,Furnishings,300000.00,5768.06,2
+Austin Public Library,FICA tax,2052620.00,1811078.18,22
+Austin Public Library,Services-Software as a Service,425000.00,217884.34,1
+Austin Public Library,Office supplies,341116.00,178668.63,24
+Austin Public Library,Services-security,509996.00,348023.56,1
+Austin Public Library,Small tools/minor equipment,265936.00,116561.24,20
+Austin Public Library,Electric services,810986.00,722260.95,5
+Austin Public Library,Services-Books-Library-Platform as a Service,3814420.00,3892761.40,2
+Austin Public Library,Medicare tax,480669.00,423558.78,22
+Austin Public Library,Stability pay,312301.00,310200.00,22
+Austin Public Library,CTM Support,13223511.00,13223511.00,1
+Austin Public Library,Insurance-health/life/dental,7763506.00,7763506.00,22
+Austin Public Library,Workers' Compensation,497582.00,497582.00,1
+Austin Public Library,Administrative Support,3987325.00,3987325.00,1
+Austin Resource Recovery,Regular wages - full-time,38112972.00,28884537.54,36
+Austin Resource Recovery,Compensation Adjustment,1814259.00,0.00,2
+Austin Resource Recovery,Services-Recycling Processing,5381779.00,3605630.44,3
+Austin Resource Recovery,Services-Compost Processing,2509069.00,1190097.74,1
+Austin Resource Recovery,Services-other,2097788.00,796652.60,16
+Austin Resource Recovery,Fleet-equip.preventative maint,16402580.00,15749810.82,27
+Austin Resource Recovery,Consultant-others,668000.00,20724.20,5
+Austin Resource Recovery,Overtime,3553396.00,4150375.06,21
+Austin Resource Recovery,Services-Waste Collection Asst,446200.00,0.00,1
+Austin Resource Recovery,Services-landfill services,4513973.00,4105490.01,8
+Austin Resource Recovery,Contribution to employees ret,7361187.00,7034167.37,37
+Austin Resource Recovery,Organics carts,304290.00,0.00,1
+Austin Resource Recovery,Temporary employees,3564363.00,3261529.48,25
+Austin Resource Recovery,Software,406070.00,150786.09,1
+Austin Resource Recovery,Services-hazardous mat disp,1202400.00,969934.17,1
+Austin Resource Recovery,Services-Dumpster Collection,1655905.00,1862723.57,3
+Austin Resource Recovery,FICA tax,2471277.00,2669668.30,36
+Austin Resource Recovery,Trash carts,1142300.00,968563.84,2
+Austin Resource Recovery,Holidays worked,397440.00,564909.72,20
+Austin Resource Recovery,Interdepartmental Charges,1733725.00,1579940.59,6
+Austin Resource Recovery,Trf to GO Debt Service,4482827.00,4330975.00,1
+Austin Resource Recovery,Printing/binding/photo/repr,410794.00,263902.41,23
+Austin Resource Recovery,Safety equipment,319916.00,179039.87,29
+Austin Resource Recovery,Bad Debt Expense,1275843.00,1160859.27,1
+Austin Resource Recovery,Services-Software as a Service,853347.00,793530.63,2
+Austin Resource Recovery,Rental-vehicles/buses,346000.00,294299.26,3
+Austin Resource Recovery,Medicare tax,579529.00,625725.31,36
+Austin Resource Recovery,Postage,367130.00,321048.70,7
+Austin Resource Recovery,Recycling carts,500000.00,460586.88,1
+Austin Resource Recovery,Stability pay,364100.00,401329.12,36
+Austin Resource Recovery,Transportation-city veh fuel,3984303.00,3959265.71,26
+Austin Resource Recovery,Small tools/minor equipment,289970.00,266341.96,27
+Austin Resource Recovery,Toll Road - Tx Tag,326679.00,310323.89,27
+Austin Resource Recovery,Advertising/publication,361000.00,348352.86,6
+Austin Resource Recovery,Trf to Economic Development,766401.00,766401.00,1
+Austin Resource Recovery,CTM Support,2208663.00,2208663.00,1
+Austin Resource Recovery,Regional Radio System,404653.00,404653.00,1
+Austin Resource Recovery,Workers' Compensation,567685.00,567685.00,1
+Austin Resource Recovery,Insurance-health/life/dental,8739069.00,8739069.00,36
+Austin Resource Recovery,Utility Billing System Support,2456992.00,2456992.00,1
+Austin Resource Recovery,Administrative Support,6106489.00,6106489.00,1
+Austin Resource Recovery,Trf to Resource Recovery CIP,13236323.00,13236323.00,1
+Austin Resource Recovery,Facilities Management Support,519112.00,519112.00,1
+Austin Resource Recovery,Liability Reserve,615000.00,615000.00,1
+Austin Small & Minority Business Resources,Regular wages - full-time,3320815.00,2277827.28,5
+Austin Small & Minority Business Resources,Services-other,881656.00,405851.03,4
+Austin Small & Minority Business Resources,Contribution to employees ret,641655.00,580470.67,6
+Austin Small & Minority Business Resources,CTM Support,278103.00,278103.00,1
+Austin Small & Minority Business Resources,Insurance-health/life/dental,573860.00,573860.00,5
+Austin Technology Services,Regular wages - full-time,37753017.00,29809183.83,38
+Austin Technology Services,Services-Software as a Service,31377225.00,25282395.72,26
+Austin Technology Services,Services-IT staffing,10464341.00,7385092.37,25
+Austin Technology Services,Services-Platform as a Service,5344165.00,2752009.00,6
+Austin Technology Services,Consulting-information technology,11358742.00,9617733.84,20
+Austin Technology Services,Maintenance-computer hardware,5859388.00,4612784.37,5
+Austin Technology Services,Maintenance-computer software,15183480.00,14187372.43,23
+Austin Technology Services,Services-security,2615817.00,1947434.89,1
+Austin Technology Services,Rental-computer hardware,1925000.00,2361212.41,2
+Austin Technology Services,Telephone-base cost,1066000.00,657687.17,2
+Austin Technology Services,Temporary employees,3080001.00,3480523.10,21
+Austin Technology Services,Contribution to employees ret,7309564.00,7003919.50,40
+Austin Technology Services,Seminar/training fees,552683.00,267960.24,37
+Austin Technology Services,Maintenance-other equipment,306449.00,194676.37,3
+Austin Technology Services,FICA tax,2547205.00,2437153.12,38
+Austin Technology Services,Electric services,699630.00,600777.93,3
+Austin Technology Services,Software,251833.00,164396.85,16
+Austin Technology Services,Services-IT Installations,357421.00,438113.18,4
+Austin Technology Services,Rental-real estate-office,360519.00,295981.06,2
+Austin Technology Services,Maintenance-buildings,2464617.00,2401890.86,3
+Austin Technology Services,Minor computer hardware,308140.00,353619.06,9
+Austin Technology Services,Fire/Extend Coverage Insurance,264318.00,219150.45,1
+Austin Technology Services,Educational travel,266107.00,231698.43,30
+Austin Technology Services,Services-internet/cable,981381.00,950066.38,3
+Austin Technology Services,Medicare tax,598478.00,572047.70,38
+Austin Technology Services,Services-Infrastructure as a Service,2106766.00,2122579.33,5
+Austin Technology Services,Stability pay,255000.00,254900.00,38
+Austin Technology Services,Facilities Management Support,379664.00,379664.00,1
+Austin Technology Services,Insurance-health/life/dental,5181136.00,5181136.00,38
+Austin Transportation & Public Works,Regular wages - full-time,76904614.00,57627367.94,52
+Austin Transportation & Public Works,Consultant-others,6378521.00,2477364.96,15
+Austin Transportation & Public Works,Services-construction contr,20077469.00,16895872.86,8
+Austin Transportation & Public Works,Temporary employees,6698089.00,3906783.03,32
+Austin Transportation & Public Works,Services-engineering,5452080.00,3268177.39,9
+Austin Transportation & Public Works,Services-IT staffing,2960487.00,1343750.79,1
+Austin Transportation & Public Works,Overtime,4712206.00,3623523.86,33
+Austin Transportation & Public Works,Services-other,1984351.00,1051630.72,28
+Austin Transportation & Public Works,Sand/gravel/stone,1506774.00,618388.63,4
+Austin Transportation & Public Works,Intradeptl charges,3992057.00,3243866.38,4
+Austin Transportation & Public Works,Contribution to employees ret,14804011.00,14079781.72,56
+Austin Transportation & Public Works,Rental-real estate-office,932573.00,265430.40,4
+Austin Transportation & Public Works,Hardware/wire/steel,2508459.00,1882760.36,11
+Austin Transportation & Public Works,Services-Credit Card Fees,670100.00,136760.24,3
+Austin Transportation & Public Works,Asphalt,9014860.00,9498108.41,9
+Austin Transportation & Public Works,Minor computer hardware,777367.00,301896.95,21
+Austin Transportation & Public Works,Fleet-equip.preventative maint,6881942.00,6420946.26,4
+Austin Transportation & Public Works,FICA tax,5350310.00,4966636.03,53
+Austin Transportation & Public Works,Facilities Management Support,1181012.00,805272.00,1
+Austin Transportation & Public Works,Chemicals,568727.00,231216.08,12
+Austin Transportation & Public Works,Software,803784.00,501378.38,13
+Austin Transportation & Public Works,Meter parts,290000.00,11871.12,1
+Austin Transportation & Public Works,Rental-real estate-warehouse,1152500.00,1397702.27,1
+Austin Transportation & Public Works,Maintenance-other equipment,472782.00,228197.20,10
+Austin Transportation & Public Works,Telephone-base cost,656457.00,421872.98,10
+Austin Transportation & Public Works,Government permits and fees,355834.00,573356.40,14
+Austin Transportation & Public Works,Seasonal employees,2095224.00,1886226.16,1
+Austin Transportation & Public Works,Interdepartmental Charges,1843259.00,1653325.55,12
+Austin Transportation & Public Works,Cement/concrete,476797.00,309039.62,5
+Austin Transportation & Public Works,Rental-other equipment,335734.00,172065.83,10
+Austin Transportation & Public Works,Maintenance-computer software,672353.00,508963.00,11
+Austin Transportation & Public Works,Consulting-information technology,260000.00,106679.57,1
+Austin Transportation & Public Works,Educational travel,271371.00,127511.56,46
+Austin Transportation & Public Works,Clothing/clothing material,381086.00,255364.56,34
+Austin Transportation & Public Works,Services-internet/cable,470640.00,349290.29,15
+Austin Transportation & Public Works,Medicare tax,1285664.00,1164754.57,53
+Austin Transportation & Public Works,Seminar/training fees,328794.00,209596.91,47
+Austin Transportation & Public Works,Safety equipment,345172.00,235439.82,34
+Austin Transportation & Public Works,Memberships,359145.00,260606.01,33
+Austin Transportation & Public Works,Bad Debt Expense,1100000.00,1184498.57,1
+Austin Transportation & Public Works,Advertising/publication,330550.00,254177.64,17
+Austin Transportation & Public Works,Transportation-city veh fuel,1368083.00,1299689.56,7
+Austin Transportation & Public Works,Street/traff signs/mrkr/pos,1129822.00,1064568.70,12
+Austin Transportation & Public Works,Interpeptl-PW PMD charges,265571.00,206157.67,4
+Austin Transportation & Public Works,Interpeptl-PW CSD charges,252484.00,211970.48,3
+Austin Transportation & Public Works,Rental-vehicles/buses,365396.00,400443.18,5
+Austin Transportation & Public Works,Trf to GO Debt Service,811862.00,777370.00,2
+Austin Transportation & Public Works,Electrical/lighting,301722.00,272535.56,7
+Austin Transportation & Public Works,Electric services,532529.00,550152.66,3
+Austin Transportation & Public Works,Rental-heavy equipment,451000.00,467458.27,6
+Austin Transportation & Public Works,Small tools/minor equipment,870834.00,882999.45,33
+Austin Transportation & Public Works,Stability pay,540545.00,550700.00,50
+Austin Transportation & Public Works,Paint/painting supplies,1061258.00,1067837.85,13
+Austin Transportation & Public Works,Maintenance-grounds,2287500.00,2282423.65,3
+Austin Transportation & Public Works,Insurance-health/life/dental,14600638.00,14599569.38,52
+Austin Transportation & Public Works,Utility Billing System Support,3624956.00,3624956.00,1
+Austin Transportation & Public Works,CTM Support,5337758.00,5337758.00,3
+Austin Transportation & Public Works,Trf to Mobility CIP,1770000.00,1770000.00,1
+Austin Transportation & Public Works,Trf to Parking CIP,848651.00,848651.00,1
+Austin Transportation & Public Works,Administrative Support,13606764.00,13606764.00,2
+Austin Transportation & Public Works,Trf to Planning and Dev CIP,971180.00,971180.00,1
+Austin Transportation & Public Works,Trf to Transportation Fund,4770066.00,4770066.00,1
+Austin Transportation & Public Works,Workers' Compensation,914455.00,914455.00,3
+Austin Transportation & Public Works,Regional Radio System,467599.00,467599.00,2
+Austin Transportation & Public Works,Trf to Special Revenue Fund,2050000.00,2050000.00,1
+Austin Transportation & Public Works,Accrued Payroll,403880.00,403880.00,4
+Austin Transportation & Public Works,Trf to PW-Transportation CIP,1458500.00,1458500.00,1
+Austin Transportation & Public Works,Trf to CIP Mgm - CPM,2929242.00,2929242.00,1
+Austin Transportation & Public Works CIPs,Trf to GO Debt Service,543627.00,0.00,1
+Austin Water,Regular wages - full-time,132977337.00,99049459.70,139
+Austin Water,Trf to Util D/S Separate Lien,188422272.00,174645961.53,3
+Austin Water,Services-other,18439121.57,10098637.00,58
+Austin Water,Chemicals,29962270.41,24104748.08,48
+Austin Water,Trf to Water Operating Fund,10599543.00,6599543.00,1
+Austin Water,Commercial Incentives-AWU,3875000.00,248176.62,3
+Austin Water,Trf to Reclaimed Water Fund,12657340.00,9495123.97,2
+Austin Water,Electric services,18305353.00,20449581.19,16
+Austin Water,Intradeptl chgs-street cut rpr,11000000.00,12450000.00,2
+Austin Water,Temporary employees,4668628.00,3253570.34,58
+Austin Water,Maintenance-pipelines,3826605.00,2449570.66,3
+Austin Water,Contribution to employees ret,25498705.00,24175493.15,142
+Austin Water,Educational/promotional,1506988.00,418623.07,31
+Austin Water,Maintenance-computer software,3105198.00,2059190.85,30
+Austin Water,Fire/Extend Coverage Insurance,3849357.00,2924925.30,2
+Austin Water,Overtime,9782018.00,10672525.71,95
+Austin Water,Vehicle/Motored Equipment,742946.00,0.00,1
+Austin Water,Pipes and fittings,3708194.00,4415169.16,38
+Austin Water,Bad Debt Expense,1245353.00,1877715.00,2
+Austin Water,Services-Software as a Service,1686114.00,2299121.05,8
+Austin Water,Safety equipment,1874485.00,1310062.53,105
+Austin Water,Consultant-others,839660.00,307821.56,6
+Austin Water,Telephone-cellular phones,866210.00,370703.33,7
+Austin Water,Services-Platform as a Service,780948.00,294058.51,6
+Austin Water,Wastewater svcs-interlocal,944800.00,465312.41,3
+Austin Water,Meters,1172255.00,721980.32,5
+Austin Water,Shift differential,532842.00,150522.75,25
+Austin Water,Compensation Adjustment,376775.00,0.00,2
+Austin Water,Maintenance-other equipment,1000781.00,630723.46,27
+Austin Water,Consulting-information technology,780046.00,410528.06,7
+Austin Water,Sand/gravel/stone,1232088.00,867567.41,13
+Austin Water,Maintenance-buildings,1506769.00,1182682.91,13
+Austin Water,Services-legal fees,350300.00,34415.50,3
+Austin Water,Allowances/other pay,495422.00,197536.30,68
+Austin Water,Minor computer hardware,1166120.00,879596.23,80
+Austin Water,Services-IT staffing,1245200.00,969023.49,8
+Austin Water,Multifamily Cust Asst Prog Costs,8019648.00,7744010.00,1
+Austin Water,Call back time,1737570.00,2013168.24,37
+Austin Water,Other Equipment,1322414.00,1056135.01,14
+Austin Water,Rental-other equipment,1118092.00,878831.69,26
+Austin Water,Interdepartmental Charges,2120032.00,1888732.32,19
+Austin Water,Services-security,2173700.00,1943115.60,2
+Austin Water,Consultant-financial,250000.00,25520.00,2
+Austin Water,Services-janitorial,1310725.00,1089730.41,2
+Austin Water,Radio equipment,275000.00,63050.15,2
+Austin Water,Terminal pay,355250.00,159799.54,37
+Austin Water,Trf to Water Revenue Stab Rsv,2464552.00,2276232.24,1
+Austin Water,Maintenance-electric motors,276161.00,99696.89,10
+Austin Water,Small tools/minor equipment,2654240.00,2821809.09,93
+Austin Water,Telephone-base cost,338858.00,172339.70,4
+Austin Water,Parts for equipment,2545856.00,2381460.50,26
+Austin Water,Raw water - purchased,610000.00,462018.24,3
+Austin Water,Drainage fee expense,342456.00,487788.56,12
+Austin Water,Commercial paper admin exp,2576800.00,2438235.31,3
+Austin Water,Government permits and fees,1768235.00,1632465.99,28
+Austin Water,Services-testing,549123.00,414448.40,11
+Austin Water,Maintenance-turbine/generator,437000.00,302347.93,3
+Austin Water,Advertising/publication,1556325.00,1444716.27,10
+Austin Water,Fleet-equip.preventative maint,6553325.00,6443805.88,56
+Austin Water,Rental-copy machines,364200.00,261615.88,2
+Austin Water,Maintenance-grounds,889108.00,788369.74,10
+Austin Water,Maintenance-computer hardware,601131.00,503192.11,13
+Austin Water,Educational travel,361227.00,455956.71,2
+Austin Water,Valves,1199411.00,1125733.66,25
+Austin Water,Clothing/clothing material,532146.00,460820.44,89
+Austin Water,Holidays worked,364630.00,434882.66,37
+Austin Water,Educational incentive pay,315423.00,385334.34,29
+Austin Water,Services - Contracutal HVAC,1000000.00,1066168.48,2
+Austin Water,Commercial paper interest,7078975.00,7142628.22,3
+Austin Water,Seminar/training fees,335382.00,272599.44,2
+Austin Water,Printing/binding/photo/repr,260359.00,198277.29,42
+Austin Water,Electrical/lighting,1199511.00,1259867.19,41
+Austin Water,On call hours,771211.00,714660.20,37
+Austin Water,Transportation-city veh fuel,1639521.00,1694437.30,54
+Austin Water,Water Services Interlocal,900000.00,848793.00,1
+Austin Water,Const/repair material-other,624669.00,573799.97,14
+Austin Water,Customer Assistance Prog Costs,975000.00,1024743.05,1
+Austin Water,Rental-real estate-office,261160.00,222130.39,3
+Austin Water,Asphalt,288702.00,323719.70,6
+Austin Water,Trf to GO Debt Service,909940.00,877490.00,2
+Austin Water,Help Program-AWU,350000.00,326729.49,1
+Austin Water,Software,394924.00,415929.20,71
+Austin Water,FICA tax,8594052.00,8575891.24,141
+Austin Water,Phone allowance,508040.00,525891.25,132
+Austin Water,Services-Bio Solid Reuse,2445000.00,2430086.43,1
+Austin Water,Trf to General Fund,54802169.00,54812169.00,3
+Austin Water,Memberships,354452.00,345527.08,69
+Austin Water,Gasoline/oil/grease,349290.59,356490.44,26
+Austin Water,TRF Operating to Debt Defeasance,16633211.00,16626446.88,3
+Austin Water,TRF CRF to Debt Defeasance,30000000.00,29996710.11,2
+Austin Water,Medicare tax,2018074.00,2016764.98,141
+Austin Water,Stability pay,1169300.00,1169688.24,139
+Austin Water,Tfr to Util D/S Tax/Rev Bonds,604004.00,604004.69,2
+Austin Water,Trf to Water CIP Fund,37520000.00,37520000.00,1
+Austin Water,Accrued Payroll,686790.00,686790.00,3
+Austin Water,Trf to Reclaimed Water CIP Fnd,4657340.00,4657340.00,1
+Austin Water,Trf to Economic Development,4380035.00,4380035.00,3
+Austin Water,Regional Radio System,838932.00,838932.00,2
+Austin Water,Trf to Wastewater Operating Fund,5433532.00,5433532.00,1
+Austin Water,Trf to CIP Mgm - CPM,5779528.00,5779528.00,3
+Austin Water,Insurance-health/life/dental,23593845.00,23593845.00,139
+Austin Water,Trf to Wastewater CIP Fund,90150000.00,90150000.00,1
+Austin Water,Facilities Management Support,525871.00,525871.00,2
+Austin Water,Workers' Compensation,1510257.00,1510257.00,2
+Austin Water,CTM Support,6690586.00,6690586.00,3
+Austin Water,Utility Billing System Support,23221414.00,23221414.00,2
+Austin Water,Administrative Support,19336745.00,19336745.00,3
+Austin Watershed Protection,Regular wages - full-time,41029463.00,30216511.71,40
+Austin Watershed Protection,Services-other,3171828.00,1372226.62,19
+Austin Watershed Protection,Maintenance-grounds,4932696.00,3145842.93,3
+Austin Watershed Protection,Overtime,1452768.00,124661.54,9
+Austin Watershed Protection,Temporary employees,2285242.00,1206734.71,26
+Austin Watershed Protection,Services-testing,1359000.00,493392.25,5
+Austin Watershed Protection,Sand/gravel/stone,978000.00,274867.59,6
+Austin Watershed Protection,Consultant-others,1008267.00,382683.96,7
+Austin Watershed Protection,Services-construction contr,637000.00,21555.05,4
+Austin Watershed Protection,Contribution to employees ret,7838071.00,7414960.93,41
+Austin Watershed Protection,Interdepartmental Charges,3029028.00,2661476.79,10
+Austin Watershed Protection,Storm drainage,463000.00,187392.81,2
+Austin Watershed Protection,FICA tax,2711717.00,2482534.12,41
+Austin Watershed Protection,Trf to GO Debt Service,3028818.00,2813130.00,1
+Austin Watershed Protection,Seminar/training fees,418934.00,215978.02,31
+Austin Watershed Protection,Maintenance-computer software,348056.00,512057.51,4
+Austin Watershed Protection,Services-engineering,454000.00,326071.44,3
+Austin Watershed Protection,Telephone-cellular phones,368300.00,278042.50,3
+Austin Watershed Protection,Educational travel,296300.00,211272.62,31
+Austin Watershed Protection,Maintenance-other equipment,356047.00,288876.45,7
+Austin Watershed Protection,Stability pay,332880.00,393198.63,40
+Austin Watershed Protection,Medicare tax,635349.00,581403.23,41
+Austin Watershed Protection,Garbage/refuse collection,500350.00,536914.63,3
+Austin Watershed Protection,Transportation-city veh fuel,442607.00,468021.82,1
+Austin Watershed Protection,Fleet-equip.preventative maint,2234701.00,2215080.36,1
+Austin Watershed Protection,Advertising/publication,568325.00,549102.18,15
+Austin Watershed Protection,Small tools/minor equipment,396758.00,385922.94,30
+Austin Watershed Protection,Trf to Other Enterprise DS Rsv,1167635.00,1164049.22,1
+Austin Watershed Protection,Tfr to Utility Debt Mgmt Fund,339458.00,339457.80,1
+Austin Watershed Protection,Facilities Management Support,683021.00,683021.00,1
+Austin Watershed Protection,Insurance-health/life/dental,7492972.00,7492972.00,40
+Austin Watershed Protection,Trf to CIP Mgm - CPM,1583346.00,1583346.00,1
+Austin Watershed Protection,CTM Support,3597160.00,3597160.00,1
+Austin Watershed Protection,Workers' Compensation,473964.00,473964.00,1
+Austin Watershed Protection,Administrative Support,5663550.00,5663550.00,1
+Austin Watershed Protection,Utility Billing System Support,2695446.00,2695446.00,1
+Austin Watershed Protection,Trf to Watershed CIP Fund,23400000.00,23400000.00,2
+Austin Watershed Protection,Regional Radio System,507352.00,507352.00,1
+Austin Watershed Protection CIPs,Trf to GO Debt Service,2183294.00,2024260.85,2
+Austin Watershed Protection CIPs,Trf to Watershed CIP Fund,6343153.00,6343153.00,2
+Austin-Travis County Emergency Medical Services,Regular wages - Civil Services,50284722.00,31661345.87,17
+Austin-Travis County Emergency Medical Services,Overtime - Civil Service,22165373.00,18143030.24,20
+Austin-Travis County Emergency Medical Services,Regular wages - full-time,9499802.00,8150272.01,22
+Austin-Travis County Emergency Medical Services,Contribution to employees ret,13484069.00,12474118.01,31
+Austin-Travis County Emergency Medical Services,Call back time,3000000.00,3934886.08,1
+Austin-Travis County Emergency Medical Services,Other Equipment,562000.00,40850.56,2
+Austin-Travis County Emergency Medical Services,Medical/dental supplies,3969409.00,3476712.66,5
+Austin-Travis County Emergency Medical Services,Temporary employees,819302.00,400349.36,11
+Austin-Travis County Emergency Medical Services,Consultant-others,344195.00,8550.00,2
+Austin-Travis County Emergency Medical Services,Intradeptl charges,1000000.00,713364.73,1
+Austin-Travis County Emergency Medical Services,Higher class pay,400000.00,167875.40,1
+Austin-Travis County Emergency Medical Services,FICA tax,4503049.00,4732297.21,31
+Austin-Travis County Emergency Medical Services,Maintenance-computer software,562942.00,789260.78,7
+Austin-Travis County Emergency Medical Services,Services-medical/surgical,250843.00,40488.13,4
+Austin-Travis County Emergency Medical Services,Maintenance-other equipment,272385.00,121133.68,3
+Austin-Travis County Emergency Medical Services,Seminar/training fees,256061.00,141547.22,20
+Austin-Travis County Emergency Medical Services,Services-collection costs,350000.00,237551.88,1
+Austin-Travis County Emergency Medical Services,Overtime,282070.00,175905.10,13
+Austin-Travis County Emergency Medical Services,Fleet-equip.preventative maint,3897403.00,3984138.37,10
+Austin-Travis County Emergency Medical Services,Interdepartmental Charges,320860.00,240904.90,4
+Austin-Travis County Emergency Medical Services,Services-Software as a Service,439236.00,374560.12,8
+Austin-Travis County Emergency Medical Services,Medicare tax,1059277.00,1119999.60,31
+Austin-Travis County Emergency Medical Services,Safety equipment,400715.00,367659.75,8
+Austin-Travis County Emergency Medical Services,Clothing/clothing material,537739.00,570347.41,21
+Austin-Travis County Emergency Medical Services,Skill based pay,506100.00,474243.18,15
+Austin-Travis County Emergency Medical Services,Stability pay,510285.00,482700.00,30
+Austin-Travis County Emergency Medical Services,Educational incentive pay,414480.00,433157.07,13
+Austin-Travis County Emergency Medical Services,Transportation-city veh fuel,1285514.00,1300499.56,9
+Austin-Travis County Emergency Medical Services,CTM Support,3755163.00,3755163.00,1
+Austin-Travis County Emergency Medical Services,Administrative Support,9583772.00,9583772.00,1
+Austin-Travis County Emergency Medical Services,CTECC Support,5495732.00,5495732.00,1
+Austin-Travis County Emergency Medical Services,Regional Radio System,1150478.00,1150478.00,1
+Austin-Travis County Emergency Medical Services,Facilities Management Support,1438951.00,1438951.00,4
+Austin-Travis County Emergency Medical Services,Accrued Payroll,426497.00,426497.00,1
+Austin-Travis County Emergency Medical Services,Wireless Communications-maint,461743.00,461743.00,1
+Austin-Travis County Emergency Medical Services,Trf to CIP Mgm - CPM,376358.00,376358.00,1
+Austin-Travis County Emergency Medical Services,Insurance-health/life/dental,13321750.00,13321750.00,30
+Austin-Travis County Emergency Medical Services,Workers' Compensation,925970.00,925970.00,1
+Enterprise Debt Svc & Reserve,Debt defeasance payment D/S funds,60670194.00,0.00,3
+Enterprise Debt Svc & Reserve,Interest payment D/S funds,281568548.00,251229208.69,7
+Enterprise Debt Svc & Reserve,Escrow funding requirement,10263017.00,17237545.71,1
+Enterprise Debt Svc & Reserve,Trf to ABIA 95 D/S Fund,16154688.00,22755400.00,1
+Enterprise Debt Svc & Reserve,Services-other,296200.00,202418.24,2
+Enterprise Debt Svc & Reserve,Principal payment D/S funds,207280000.00,207279999.99,6
+G O Debt Service,Interest-general,114095165.00,109407684.06,1
+G O Debt Service,Redemption of principal-gen,167365545.00,165679999.98,1
+G O Debt Service,Bond issue costs,2000000.00,1650838.09,1
+GG CIP-Miscellaneous,Trf to Support Services Fund,9340294.00,9340294.00,1
+Management Services,Regular wages - full-time,25195167.00,19179647.68,36
+Management Services,Services-other,7234140.00,1634895.73,30
+Management Services,Backcharged salary & fringes,4234252.00,57689.45,18
+Management Services,Consultant-others,1362254.00,307312.96,9
+Management Services,Agricultural/horticultural,3717000.00,2755827.81,2
+Management Services,Software,866105.00,169783.74,27
+Management Services,Services-legal fees,689177.00,1896.50,2
+Management Services,Training-city wide,408982.00,0.00,1
+Management Services,Grants to subrecipients,398803.00,89800.00,3
+Management Services,Contribution to employees ret,4458365.00,4153409.17,37
+Management Services,Temporary employees,1706596.00,1495375.39,21
+Management Services,Services-translators,308750.00,100600.39,11
+Management Services,Services-Software as a Service,806137.00,605443.89,8
+Management Services,Educational/promotional,318955.00,121725.06,16
+Management Services,Food/Ice,352709.00,169449.56,35
+Management Services,Educational travel,369547.00,193167.48,32
+Management Services,FICA tax,1582583.00,1427986.22,38
+Management Services,Rental-real estate-office,617935.00,488927.79,6
+Management Services,Grant cost-support of other,445000.00,360555.89,1
+Management Services,Interdepartmental Charges,675990.00,599430.66,3
+Management Services,Medicare tax,393392.00,357514.59,38
+Management Services,Insurance-health/life/dental,3754684.00,3754684.00,36
+Management Services,Facilities Management Support,1797268.00,1797268.00,8
+Management Services,CTECC Support,474671.00,474671.00,1
+Management Services,Trf to Watershed CIP Fund,1500000.00,1500000.00,1
+Management Services,CTM Support,1529386.00,1529386.00,1
+Mayor and Council,Council budget carryforward,1653186.00,100000.00,11
+Mayor and Council,Regular wages - full-time,6970253.00,6169843.75,11
+Mayor and Council,Contribution to employees ret,1347987.00,1154553.26,12
+Mayor and Council,FICA tax,445373.00,444440.32,12
+Mayor and Council,CTM Support,463587.00,463587.00,1
+Mayor and Council,Facilities Management Support,818593.00,818593.00,1
+Mayor and Council,Insurance-health/life/dental,1164116.00,1164116.00,11
+Nondepartmental Revenue/Expenses,Interdepartmental Charges,4371731.00,739820.61,1
+Nondepartmental Revenue/Expenses,Services-other,202819766.00,199685621.35,2
+Nondepartmental Revenue/Expenses,Trf to Conv Ctr Tax Fund,68436109.00,71059974.46,1
+Nondepartmental Revenue/Expenses,Trf to Conv Ctr Venue Fund,30416048.00,31586069.75,1
+Nondepartmental Revenue/Expenses,Trf to Conv Ctr Capital Fund,30416048.00,31576971.40,1
+Nondepartmental Revenue/Expenses,Trf to FSD CIP Fund,642985.00,0.00,1
+Nondepartmental Revenue/Expenses,Trf to Cultural Arts Fund,15968425.00,16592241.42,1
+Nondepartmental Revenue/Expenses,Trf to Historical Preservation Fund,15968425.00,16592241.42,1
+Nondepartmental Revenue/Expenses,Trf to Development Services,6624764.00,7164073.00,1
+Nondepartmental Revenue/Expenses,Trf to Tourism & Promotion Fnd,6083210.00,6324159.93,1
+Nondepartmental Revenue/Expenses,Trf to General Fnd-Emergncy Rs,7932842.00,7932842.00,1
+Nondepartmental Revenue/Expenses,Trf to Economic Development,8008687.00,8008687.00,1
+Nondepartmental Revenue/Expenses,Trf to PARD CIP Fund,1000000.00,1000000.00,1
+Nondepartmental Revenue/Expenses,Trf to General Fund,14100000.00,14100000.00,1
+Nondepartmental Revenue/Expenses,Trf to Other Enterprise Fund,5356097.00,5356097.00,2
+Nondepartmental Revenue/Expenses,Trf to Housing Trust Fund,8807089.00,8807089.00,1
+Nondepartmental Revenue/Expenses,Trf to Building Svcs CIP Fund,2910000.00,2910000.00,1
+Nondepartmental Revenue/Expenses,Trf to Econ Incentive Rsv Fund,4324565.00,4324565.00,2
+Nondepartmental Revenue/Expenses,Trf to Special Revenue Fund,775000.00,775000.00,1
+Nondepartmental Revenue/Expenses,TRF TO FIRE CIP (D8307),550000.00,550000.00,1
+Nondepartmental Revenue/Expenses,Trf to GGCIP fund,2090000.00,2090000.00,1
+Nondepartmental Revenue/Expenses,Trf to Library CIP Fund,2000000.00,2000000.00,1
+Social Service Grants - APH,Grants to subrecipients,25510420.00,19944200.86,9
+Social Service Grants - APH,Services-other,300000.00,0.00,2
+Social Service Grants - CC,Grants to subrecipients,6166090.00,5188637.01,1
+Social Service Grants - EDD,Grants to subrecipients,4565557.00,4013698.04,2
+Social Service Grants - HSO,Grants to subrecipients,39492782.00,23287388.59,1
+Wireless Communication Services,Regular wages - full-time,4453358.00,3141553.80,5
+Wireless Communication Services,Maintenance-other equipment,5899334.00,5263241.09,4
+Wireless Communication Services,Services-IT staffing,1012837.00,512979.60,4
+Wireless Communication Services,Intradeptl charges,600000.00,1071404.25,1
+Wireless Communication Services,Rental-other equipment,492152.00,267330.07,2
+Wireless Communication Services,Temporary employees,396112.00,192302.65,4
+Wireless Communication Services,Consultant-others,427648.00,227796.74,2
+Wireless Communication Services,Services-internet/cable,1087171.00,904667.87,3
+Wireless Communication Services,Parts for equipment,600000.00,461110.06,1
+Wireless Communication Services,Rental-real estate-office,250000.00,140844.17,1
+Wireless Communication Services,Contribution to employees ret,857014.00,781377.88,6
+Wireless Communication Services,Electric services,255661.00,180261.45,4
+Wireless Communication Services,FICA tax,302974.00,248330.50,5
+Wireless Communication Services,Trf to CTM CIP Fund,3302849.00,3302849.00,1
+Wireless Communication Services,Insurance-health/life/dental,721424.00,721424.00,5

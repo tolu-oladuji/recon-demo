@@ -1,19 +1,24 @@
-"""Ties out Netflix's published regional revenue table.
+"""Netflix regional revenue: tie out the published table, then bridge the movement.
 
-Four identities have to hold on every region in every quarter. They come from the disclosure
-itself, not from me:
+Real figures, Q1 2025 to Q3 2026, four regions, from Netflix's quarterly financials workbook.
+28 region-quarters.
 
-  1. constant currency revenues  = reported + constant currency adjustment + hedging
-  2. prior year less hedging     = prior year reported + prior year hedging
-  3. reported change             = reported / prior year reported - 1
-  4. constant currency change    = cc revenues / prior year less hedging - 1
+TIE OUT. Four identities have to hold, and they come from the disclosure, not from me:
 
-Rules check them, not a model. 1 and 2 are arithmetic and must hold to the dollar. 3 and 4 are
-compared against percentages Netflix publishes rounded to the whole point, so anything inside half
-a point is rounding and anything outside it is a real break.
+    constant currency revenues = reported + currency adjustment + hedging
+    prior year less hedging    = prior year reported + prior year hedging
+    reported change            = reported / prior year reported - 1
+    constant currency change   = cc revenues / prior year less hedging - 1
 
-A fifth check is not arithmetic: where currency moves the number more than two percent of revenue,
-the region is flagged so the quarter is not read as trading.
+The first two are arithmetic and must hold to the dollar. The last two are compared against
+percentages Netflix publishes rounded to the whole point, so inside half a point is rounding.
+
+WHAT ARITHMETIC CANNOT SETTLE. Where currency is worth more than two percent of a region's
+revenue, the quarter cannot be read as trading and the region is flagged. That is a judgement
+call, and it is the one the memory layer carries from quarter to quarter.
+
+BRIDGE. Year on year change splits into organic, currency and hedging, and the three sum to the
+reported change exactly, because it is an identity in the disclosure rather than an estimate.
 """
 import csv, os
 
@@ -107,6 +112,51 @@ def reconcile(basis="quarter"):
             })
 
     return {"rows": rows, "checks_run": checks, "exceptions": exceptions}
+
+
+BRIDGE_TOLERANCE = 1.0
+
+
+def bridge(basis="quarter"):
+    rows = load(basis)
+    out = []
+    for r in rows:
+        total = r["reported_revenue"] - r["py_reported_revenue"]
+        organic = r["cc_revenue"] - r["py_revenue_less_hedging"]
+        currency = -r["cc_adjustment"]
+        hedging = r["py_hedging_in_revenue"] - r["hedging_in_revenue"]
+
+        assert abs((organic + currency + hedging) - total) < BRIDGE_TOLERANCE, (
+            f"{r['region']} {r['period_end']} bridge does not tie: "
+            f"{organic + currency + hedging:,.0f} against {total:,.0f}")
+
+        driver = max((("organic", abs(organic)), ("currency", abs(currency)),
+                      ("hedging", abs(hedging))), key=lambda t: t[1])[0]
+
+        out.append({
+            "period": r["period_end"], "prior": r["prior_period_end"],
+            "region": r["region"], "region_name": r["region_name"],
+            "reported": r["reported_revenue"], "prior_reported": r["py_reported_revenue"],
+            "total_change": total, "organic": organic, "currency": currency, "hedging": hedging,
+            "reported_growth": r["reported_revenue"] / r["py_reported_revenue"] - 1,
+            "organic_growth": r["cc_revenue"] / r["py_revenue_less_hedging"] - 1,
+            "primary_driver": driver,
+        })
+    return out
+
+
+def explain(b):
+    """One line a reviewer can read without opening anything. Figures in thousands."""
+    gap = b["reported_growth"] - b["organic_growth"]
+    fx = b["currency"]
+    if abs(gap) >= 0.01:
+        verb = "flattered by" if gap > 0 else "held back by"
+        return (f"{b['region']} grew {b['reported_growth']:.0%} as reported and "
+                f"{b['organic_growth']:.0%} before currency, {verb} {abs(fx):,.0f} "
+                f"of currency.")
+    return (f"{b['region']} grew {b['reported_growth']:.0%}, and currency barely touched it "
+            f"({fx:,.0f}). The growth is trading.")
+
 
 
 if __name__ == "__main__":

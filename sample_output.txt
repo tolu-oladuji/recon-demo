@@ -1,25 +1,106 @@
 
-----------------------------------------------------------------------------------------------
-1. TIE OUT. four arithmetic identities per region-quarter, checked by rule
-----------------------------------------------------------------------------------------------
-region-quarters      28   (4 regions, 7 quarters, 2025-03-31 to 2026-09-30)
-checks run           140
-arithmetic breaks    0
+------------------------------------------------------------------------------------------------
+1. MATCHING. the book against what cleared
+------------------------------------------------------------------------------------------------
+book lines        50   (real Austin Resource Recovery FY2026 spend)
+cleared lines     50   (derived from the book; see match_agent.py)
+matched by rule   43   (86%)
+exceptions        9
 
-Every published identity holds to the dollar. Constant currency revenues rebuild from
-reported plus the currency adjustment plus hedging; both growth rates reproduce from the
-underlying figures. That is what a tie-out looks like when it passes, and it is the
-reason the only things left to look at are judgement calls.
+  [REVIEW]  AMOUNT_DIFFERS    Fleet-equip.preventative maint        -1,240.55
+            cleared 1,240.55 under the booked 3,659,594.19
+            r.okafor writes: Under the 5,000 review threshold. Posted to settlement differences
+  [CLEARED] AMOUNT_DIFFERS    Services-Dumpster Collection           3,780.00
+            Under the 5,000 review threshold. Posted to settlement differences.
+            called before by r.okafor
+  [CLEARED] AMOUNT_DIFFERS    Insurance-health/life/dental             -96.40
+            Under the 5,000 review threshold. Posted to settlement differences.
+            called before by r.okafor
+  [REVIEW]  BOOKED_TWICE      Fleet-equip.preventative maint     2,897,552.51
+            same payee and amount as JE-20259
+            t.oladuji writes: Looks like a double key. Needs AP to confirm before anything is re
+  [REVIEW]  NOT_BOOKED        Interfund Transfers-Other            184,500.00
+            cleared with nothing booked against it
+            a.mensah writes: Direct debit on a standing contract. No invoice is raised. Book on
+  [CLEARED] NOT_BOOKED        Contractual Services                  61,250.00
+            Direct debit on a standing contract. No invoice is raised. Book on sight.
+            called before by a.mensah
+  [REVIEW]  NOT_CLEARED       Fleet-equip.preventative maint     1,963,120.56
+            booked, nothing left the account this period
+            t.oladuji writes: Year end accrual. Clears next period on the signed delivery date.
+  [REVIEW]  REFERENCE_CHANGED Services-Recycling Processing      3,503,756.02
+            payee and amount agree, the reference does not
+            r.okafor writes: Processor clears these under its own reference, never ours. Match 
+  [CLEARED] REFERENCE_CHANGED Services-Compost Processing        1,190,097.74
+            Processor clears these under its own reference, never ours. Match on payee a
+            called before by r.okafor
 
-----------------------------------------------------------------------------------------------
-2. WHAT IS LEFT. currency large enough to change how the quarter reads
-----------------------------------------------------------------------------------------------
-15 of 28 region-quarters flagged
+------------------------------------------------------------------------------------------------
+2. AGAINST PLAN. City of Austin, FY2026 budget versus actual, through Q4
+------------------------------------------------------------------------------------------------
+lines             1,133   (every department and expense line budgeted at 250,000 or more)
+budget               8,433,626,654
+actual               7,509,363,228
+variance              -924,263,426   (-11.0%)
 
+flagged           505 of 1133 lines   UNDERSPEND 221   FULLY_DRAWN 217   NOTHING_SPENT 36   OVERSPEND 31
 
-----------------------------------------------------------------------------------------------
-3. MEMORY. the entire input one exception gets
-----------------------------------------------------------------------------------------------
+  4 calls made by a person, each one once.
+
+    [REVIEW]  UNDERSPEND      scope: Regular wages - Civil Services
+              first seen on Austin Police, 128,766,543 against 201,572,205, under by 72,805,662 (36%)
+              r.okafor writes: Sworn vacancies and academy timing. Same pattern as full-time wages.
+
+    [REVIEW]  NOTHING_SPENT   scope: NOTHING_SPENT
+              first seen on Enterprise Debt Svc & Reserve, 60,670,194 budgeted, nothing drawn
+              a.mensah writes: Budgeted but never drawn. Either the activity did not happen or it sits 
+
+    [REVIEW]  UNDERSPEND      scope: Regular wages - full-time
+              first seen on Austin Energy, 153,923,973 against 205,537,815, under by 51,613,842 (25%)
+              r.okafor writes: Vacancy savings. Posts budget full headcount and runs below it all year.
+
+    [REVIEW]  FULLY_DRAWN     scope: FULLY_DRAWN
+              first seen on Austin Animal Services, 987,416 drawn against 987,416, exactly
+              t.oladuji writes: Actual equals budget to the dollar, so this is a transfer or allocation,
+
+  287 later lines carried the same call and cleared themselves.
+  214 do not match any known pattern and still need a person. The store is not
+  magic: it answers what has been answered before, and says nothing about the rest.
+
+  The ten largest misses, whatever their disposition:
+    type           department                    expense line                            variance
+    OVERSPEND      Austin Aviation               Trf to Airport CIP Fund               79,000,000
+    UNDERSPEND     Austin Police                 Regular wages - Civil Services       -72,805,662
+    NOTHING_SPENT  Enterprise Debt Svc & Reserv  Debt defeasance payment D/S fu       -60,670,194
+    UNDERSPEND     Austin Energy CIPs            Trf to Electric CIP Fund             -57,648,407
+    OVERSPEND      Austin Aviation               Trf to Airport Capital Fund           55,901,086
+    UNDERSPEND     Austin Energy                 Regular wages - full-time            -51,613,842
+    UNDERSPEND     Austin Housing                Grants to subrecipients              -37,181,448
+    UNDERSPEND     Austin Water                  Regular wages - full-time            -33,927,877
+    UNDERSPEND     Austin Fire                   Regular wages - Civil Services       -32,249,190
+    UNDERSPEND     Enterprise Debt Svc & Reserv  Interest payment D/S funds           -30,339,339
+
+------------------------------------------------------------------------------------------------
+3. TIE OUT. Netflix regional revenue, Q1 2025 to Q3 2026
+------------------------------------------------------------------------------------------------
+region-quarters   28   (4 regions, 7 quarters)
+checks run        140
+arithmetic breaks 0   every published identity holds to the dollar
+currency flags    15   where currency changes how the quarter reads
+
+  quarter         flagged  cleared   to a person
+  2025-03-31            3        0             3
+  2025-06-30            2        2             0
+  2025-09-30            2        2             0
+  2025-12-31            1        1             0
+  2026-03-31            3        3             0
+  2026-06-30            2        2             0
+  2026-09-30            2        2             0
+  total                15       12             3
+
+------------------------------------------------------------------------------------------------
+   THE WHOLE INPUT ONE EXCEPTION GETS
+------------------------------------------------------------------------------------------------
 {
   "exception": {
     "type": "CURRENCY_MOVED_THE_NUMBER",
@@ -30,106 +111,48 @@ reason the only things left to look at are judgement calls.
   },
   "prior_dispositions": [
     {
-      "region": "EMEA",
+      "scope": "EMEA",
       "break_type": "CURRENCY_MOVED_THE_NUMBER",
-      "period": "2025-03-31",
-      "resolution": "Euro and sterling translation. Expected at this size, and it swings both ways. Keep the constant currency figure next to the reported one in the pack.",
-      "resolved_by": "a.mensah"
+      "resolution": "Euro and sterling translation. Expected at this size and it swings both ways. Keep the constant currency figure beside the reported one.",
+      "resolved_by": "a.mensah",
+      "seq": "2025-03-31",
+      "where": "EMEA 2025-03-31"
     }
   ],
   "note": "1 earlier disposition(s), newest first"
 }
 
-That is all of it. No table, no other region, no other quarter. The break,
-and how this region's same break was called before.
+   That is all of it. No table, no other region, no other quarter.
 
-----------------------------------------------------------------------------------------------
-4. QUARTER BY QUARTER
-----------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------
+   WHY IT MOVED. quarter ended 2026-09-30, year on year, USD thousands
+------------------------------------------------------------------------------------------------
+   region        reported       change      organic    currency    hedging
+   UCAN         5,628,215      556,434      558,194      -7,492      5,732
+   EMEA         4,106,572      407,520      333,841     -22,863     96,542
+   LATAM        1,602,603      231,690      164,791      53,448     13,451
+   APAC         1,536,786      168,225      206,101     -50,803     12,927
 
-  2025-03-31   3 flagged   0 clear themselves   3 to a person
-      [REVIEW]  APAC   first time this region has been flagged
-                a.mensah writes: Yen and won translation. Smaller than LATAM but worth a line when it i
-      [REVIEW]  EMEA   first time this region has been flagged
-                a.mensah writes: Euro and sterling translation. Expected at this size, and it swings bo
-      [REVIEW]  LATAM  first time this region has been flagged
-                r.okafor writes: Structural, not trading. LATAM prices in local currency across Brazil,
+   organic + currency + hedging = reported change, to the dollar, on all 28 rows.
+   Asserted before this printed.
 
-  2025-06-30   2 flagged   2 clear themselves   0 to a person
-      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
-                called in 2025-03-31 by a.mensah
-      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
-                called in 2025-03-31 by r.okafor
+   Widest gap in the file, 2025-03-31:
+   LATAM grew 8% as reported and 27% before currency, held back by 243,068 of currency.
 
-  2025-09-30   2 flagged   2 clear themselves   0 to a person
-      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
-                called in 2025-03-31 by a.mensah
-      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
-                called in 2025-03-31 by r.okafor
+------------------------------------------------------------------------------------------------
+WHAT THE MEMORY LAYER DID, ACROSS ALL THREE
+------------------------------------------------------------------------------------------------
+  section                       flagged   cleared from store   asked a person
+  matching                            9                    0                9
+  against plan                      505                  287              218
+  tie out                            15                   12                3
+  --------------------------------------------------------------------------
+  total                             529                  299              230
 
-  2025-12-31   1 flagged   1 clear themselves   0 to a person
-      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
-                called in 2025-03-31 by a.mensah
+  Of the 505 plan misses, 291 fall into four recurring patterns and 214 are one-offs.
 
-  2026-03-31   3 flagged   3 clear themselves   0 to a person
-      [CLEARED] APAC   Yen and won translation. Smaller than LATAM but worth a line when it is 
-                called in 2025-03-31 by a.mensah
-      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
-                called in 2025-03-31 by a.mensah
-      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
-                called in 2025-03-31 by r.okafor
-
-  2026-06-30   2 flagged   2 clear themselves   0 to a person
-      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
-                called in 2025-03-31 by a.mensah
-      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
-                called in 2025-03-31 by r.okafor
-
-  2026-09-30   2 flagged   2 clear themselves   0 to a person
-      [CLEARED] APAC   Yen and won translation. Smaller than LATAM but worth a line when it is 
-                called in 2025-03-31 by a.mensah
-      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
-                called in 2025-03-31 by r.okafor
-
-----------------------------------------------------------------------------------------------
-5. THE REVIEW BURDEN, AS THE STORE FILLS UP
-----------------------------------------------------------------------------------------------
-quarter         flagged  cleared   to a person
-2025-03-31            3        0             3
-2025-06-30            2        2             0
-2025-09-30            2        2             0
-2025-12-31            1        1             0
-2026-03-31            3        3             0
-2026-06-30            2        2             0
-2026-09-30            2        2             0
-
-total                15       12             3
-
-3 calls were made by a person, once each. They then answered 12 later flags without anyone being asked again.
-
-----------------------------------------------------------------------------------------------
-6. THE BRIDGE. why revenue moved, year on year
-----------------------------------------------------------------------------------------------
-quarter ended 2026-09-30, USD thousands
-
-region       reported      change     organic    currency   hedging
-UCAN        5,628,215     556,434     558,194      -7,492     5,732
-EMEA        4,106,572     407,520     333,841     -22,863    96,542
-LATAM       1,602,603     231,690     164,791      53,448    13,451
-APAC        1,536,786     168,225     206,101     -50,803    12,927
-
-organic + currency + hedging = reported change, to the dollar, on all 28 region-quarters. Asserted before this printed.
-
-----------------------------------------------------------------------------------------------
-7. WHAT THE REVIEWER READS
-----------------------------------------------------------------------------------------------
-
-  Widest gap in the whole file, 2025-03-31:
-  LATAM grew 8% as reported and 27% before currency, held back by 243,068 of currency.
-
-  Latest quarter:
-  APAC grew 12% as reported and 15% before currency, held back by 50,803 of currency.
-  EMEA grew 11% as reported and 9% before currency, flattered by 22,863 of currency.
-  LATAM grew 17% as reported and 12% before currency, flattered by 53,448 of currency.
-  UCAN grew 11%, and currency barely touched it (-7,492). The growth is trading.
-----------------------------------------------------------------------------------------------
+  12 dispositions on record at the end of the run. Every one
+  names the person who made it. Nothing was recalled that had not been written first,
+  and the Netflix store cannot see its own future: a quarter is only answered by
+  quarters before it. The matching section starts cold, which is why it clears nothing.
+------------------------------------------------------------------------------------------------

@@ -1,86 +1,90 @@
-# Netflix regional revenue: tie-out, exception memory, and the currency bridge
+# Plan, match, tie out — with a memory layer
 
-Seven quarters of Netflix's published regional revenue, closed one quarter at a time. The
-reconciliation is checked by rule, the exceptions that survive carry their own history, and the
-year on year movement is split into trading, currency and hedging.
-
-Run it:
+Three things a finance close needs, run on real published numbers, sharing one memory layer.
 
     python run_demo.py
 
-No installs for the demo itself. Standard library only, Python 3.9 or later. About a second.
-
-## The numbers are Netflix's
-
-`data/netflix_regional.csv` is extracted from the Regional Information sheet of Netflix's
-quarterly financials workbook, published on their investor relations site. Four regions, seven
-quarters, Q1 2025 to Q3 2026, in thousands of dollars as published.
-
-`fetch_data.py` downloads that workbook and rebuilds the CSV, so the figures can be traced back
-to source rather than taken on trust. It needs `openpyxl`; the demo does not.
+No installs for the demo. Standard library only, Python 3.9 or later, about a second.
+`fetch_data.py` refreshes the data from source and is the only file that touches the network.
 
 ## What it does
 
-**Ties out.** Four identities have to hold on all 28 region-quarters, and they come from the
-disclosure, not from me:
+**1. Matching.** The book against what cleared. Three passes by rule, tightest first, then what
+will not pair: settled short, settled late, cleared under a different reference, cleared with
+nothing booked, booked with nothing cleared, booked twice. 43 of 50 lines pair automatically.
+
+**2. Against plan.** City of Austin, FY2026 operating budget versus actual through Q4.
+8.43bn budgeted, 7.51bn spent, 11% under, across 1,133 department-and-expense lines. 505 lines
+miss by enough to matter.
+
+**3. Tie out.** Netflix regional revenue, Q1 2025 to Q3 2026. Four identities checked on all 28
+region-quarters, 140 checks, every one holding to the dollar. Then the year on year movement
+split into organic, currency and hedging.
+
+## The memory layer, which is the actual point
+
+Nothing above is interesting on its own. This is:
+
+| section | flagged | cleared from the store | asked a person |
+|---|---|---|---|
+| matching | 9 | 0 | 9 |
+| against plan | 505 | 287 | 218 |
+| tie out | 15 | 12 | 3 |
+| **total** | **529** | **299** | **230** |
+
+**Twelve dispositions, written once each, answered 299 exceptions.**
+
+The agent never sees the dataset. One exception is handed itself, plus how the same kind of break
+on the same thing was called before, and nothing else. `run_demo.py` prints one of those payloads
+in full so you can see its size. It stays that size whether the book has fifty lines or fifty
+thousand, the wording stays consistent because it is recalled rather than written again, and
+every automatic clear names the person who made that call once.
+
+Recall works two ways, and both are in here:
+
+- **across time** — Netflix, where Q2's currency flag is answered by what someone wrote in Q1.
+  The store is barred from seeing its own future: a quarter is only ever answered by quarters
+  before it, which is why the first quarter has to do the work.
+- **across peers** — Austin, where one call on *Regular wages - full-time* being vacancy savings
+  answers the same line in every other department that has it.
+
+The matching section starts cold on purpose. With nothing on record it clears nothing, which is
+what the first close looks like.
+
+And the store is not magic. 214 of Austin's 505 misses match no known pattern and still go to a
+person. It answers what has been answered before and says nothing about the rest.
+
+## Where the numbers come from
 
 | | |
 |---|---|
-| constant currency revenues | reported + currency adjustment + hedging |
-| prior year less hedging | prior year reported + prior year hedging |
-| reported change | reported / prior year reported - 1 |
-| constant currency change | cc revenues / prior year less hedging - 1 |
+| Austin budget and actuals | [data.austintexas.gov, dataset g5k8-8sud](https://data.austintexas.gov/Budget-and-Finance/Program-Budget-Operating-Budget-Vs-Expense-Raw-Dat/g5k8-8sud) — real published budget, real actuals |
+| Austin spend lines (the book) | same dataset, Austin Resource Recovery FY2026 |
+| Netflix regional revenue | Regional Information sheet of the quarterly financials workbook, Netflix investor relations |
 
-140 checks, zero breaks. Every one holds to the dollar. The growth rates reproduce from the
-underlying figures to within the rounding Netflix publishes at. A tie-out that passes is the
-point: it means the only things left on the desk are judgement calls.
-
-**Flags what arithmetic cannot settle.** Where currency is worth more than two percent of a
-region's revenue, the quarter cannot be read as trading, and the region is flagged. That happens
-15 times out of 28. The widest is LATAM in Q1 2025: 8% growth as reported, 27% before currency.
-
-**Remembers the call.** The first time a region is flagged, a person writes down what it is. Every
-later quarter, that break arrives with the earlier call attached and clears itself. Across the
-seven quarters: 15 flags, 3 decisions by a person, 12 answered from the store.
-
-| quarter | flagged | cleared | to a person |
-|---|---|---|---|
-| 2025-03-31 | 3 | 0 | 3 |
-| 2025-06-30 | 2 | 2 | 0 |
-| 2025-09-30 | 2 | 2 | 0 |
-| 2025-12-31 | 1 | 1 | 0 |
-| 2026-03-31 | 3 | 3 | 0 |
-| 2026-06-30 | 2 | 2 | 0 |
-| 2026-09-30 | 2 | 2 | 0 |
-
-**Bridges the movement.** Year on year change splits into organic, currency and hedging, and the
-three sum to the reported change exactly. It is an identity derived from the disclosure, not an
-estimate, and it is asserted on every row before anything prints.
-
-## How it is put together
-
-| file | what it does |
-|---|---|
-| `fetch_data.py` | downloads Netflix's workbook and extracts the regional table to CSV |
-| `recon_agent.py` | the four identity checks plus the currency materiality flag |
-| `context_store.py` | the memory layer: what gets recalled, and what never leaves it |
-| `variance_agent.py` | the organic / currency / hedging bridge |
-| `run_demo.py` | closes the seven quarters in order and prints it |
+One thing is constructed, and it is named in `match_agent.py`: the cleared side of the match.
+A reconciliation needs two independent records of the same payments and nobody publishes a bank
+statement, so the second side is derived from the real book with the six breaks applied, seeded
+so every run gives the same answer. Everything else is as published.
 
 ## The two decisions worth arguing about
 
-**Rules do the tie-out, not a model.** Identities are arithmetic. A model asked to check whether
-two numbers agree will eventually say yes when they do not, and leave nothing to audit. The
-model's work starts after the tie-out, on the exceptions, where the question is "what is this and
-what did we call it last time" rather than "do these agree".
+**Rules do the matching and the tie-out, not a model.** Amounts, dates, references and identities
+are arithmetic. A model asked whether two numbers agree will eventually say yes when they do not,
+and leave nothing to audit. The model's work starts after that, on the exceptions, where the
+question is "what is this and what did we call it last time".
 
-**The history is state, not prompt.** The agent never sees the table. One exception is handed
-itself, plus how that region's same break was dispositioned in an earlier quarter, and nothing
-else. `run_demo.py` prints one of those payloads in full so you can see its size. It stays that
-size whether this is four regions or four hundred cost centres, the wording stays consistent
-across quarters because it is recalled rather than written fresh, and every automatic clear
-points back at a named person who made that call once.
+**The history is state, not prompt.** Keeping it out of the context window is what makes the cost
+flat, the wording consistent and the clears auditable. The whole design is in `context_store.py`,
+which is 60 lines.
 
-The store is also not allowed to see its own future: `recall` only returns dispositions from
-quarters earlier than the one being closed, which is why the first quarter has nothing to lean on
-and needs three decisions.
+## Files
+
+| file | what it does |
+|---|---|
+| `fetch_data.py` | pulls both datasets from source and writes the CSVs |
+| `match_agent.py` | the three matching passes, and the derived cleared side |
+| `plan_agent.py` | budget versus actual, and what counts as a miss |
+| `netflix_tieout.py` | the four identities, the currency flag, the bridge |
+| `context_store.py` | the memory layer |
+| `run_demo.py` | runs all three and prints it |
