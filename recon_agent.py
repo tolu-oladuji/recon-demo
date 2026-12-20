@@ -1,154 +1,117 @@
-"""Reconciliation Agent.
+"""Ties out Netflix's published regional revenue table.
 
-Matches the bank feed to the ledger in three passes, tightest first, and flags what is left.
-Deterministic rules do the matching. The model is never asked to match a number, because a
-model that matches numbers will eventually match the wrong ones and you will not know which.
-The model's job starts after this, on the exceptions only.
+Four identities have to hold on every region in every quarter. They come from the disclosure
+itself, not from me:
+
+  1. constant currency revenues  = reported + constant currency adjustment + hedging
+  2. prior year less hedging     = prior year reported + prior year hedging
+  3. reported change             = reported / prior year reported - 1
+  4. constant currency change    = cc revenues / prior year less hedging - 1
+
+Rules check them, not a model. 1 and 2 are arithmetic and must hold to the dollar. 3 and 4 are
+compared against percentages Netflix publishes rounded to the whole point, so anything inside half
+a point is rounding and anything outside it is a real break.
+
+A fifth check is not arithmetic: where currency moves the number more than two percent of revenue,
+the region is flagged so the quarter is not read as trading.
 """
-import csv, os, datetime
-from collections import defaultdict
+import csv, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 
-AMOUNT_TOLERANCE = 0.01     # pennies, not judgement
-DATE_TOLERANCE_DAYS = 6     # a payment can clear a few days after it posts
+DOLLAR_TOLERANCE = 1.0        # figures are in thousands; identities must hold to the dollar
+ROUNDING_TOLERANCE = 0.005    # published percentages are rounded to the whole point
+FX_MATERIAL = 0.02            # currency worth more than 2% of revenue needs saying out loud
 
 
-def read(name):
-    with open(os.path.join(DATA, name), encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def load(basis="quarter"):
+    with open(os.path.join(DATA, "netflix_regional.csv"), encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["basis"] == basis]
+    for r in rows:
+        for k, v in list(r.items()):
+            if k not in ("period_end", "basis", "prior_period_end", "region", "region_name"):
+                r[k] = float(v) if v not in ("", None) else None
+    rows.sort(key=lambda r: (r["period_end"], r["region"]))
+    return rows
 
 
-def _dt(s):
-    return datetime.date.fromisoformat(s)
-
-
-def reconcile():
-    ledger = read("ledger.csv")
-    bank = read("bank_feed.csv")
-    for r in ledger:
-        r["_amt"] = round(float(r["amount"]), 2)
-        r["_dt"] = _dt(r["post_date"])
-    for b in bank:
-        b["_amt"] = round(float(b["amount"]), 2)
-        b["_dt"] = _dt(b["value_date"])
-
-    matched, used_bank, used_ledger = [], set(), set()
-
-    def take(l, b, how, note=""):
-        matched.append({"entry_id": l["entry_id"], "txn_id": b["txn_id"], "vendor": l["vendor"],
-                        "account": l["account"], "amount": l["_amt"], "matched_on": how, "note": note})
-        used_ledger.add(l["entry_id"]); used_bank.add(b["txn_id"])
-
-    # pass 1 - reference and amount. the clean ones.
-    byref = defaultdict(list)
-    for b in bank:
-        byref[(b["reference"], b["_amt"])].append(b)
-    for l in ledger:
-        c = byref.get((l["reference"], l["_amt"]), [])
-        for b in c:
-            if b["txn_id"] not in used_bank:
-                take(l, b, "reference + amount"); break
-
-    # pass 2 - counterparty, amount, and a date inside tolerance. catches timing.
-    for l in ledger:
-        if l["entry_id"] in used_ledger:
-            continue
-        for b in bank:
-            if b["txn_id"] in used_bank:
-                continue
-            if (b["counterparty"] == l["vendor"]
-                    and abs(b["_amt"] - l["_amt"]) <= AMOUNT_TOLERANCE
-                    and abs((b["_dt"] - l["_dt"]).days) <= DATE_TOLERANCE_DAYS):
-                lag = (b["_dt"] - l["_dt"]).days
-                take(l, b, "vendor + amount + date window",
-                     f"cleared {lag} day(s) after post date" if lag else "")
-                break
-
-    # pass 3 - counterparty and date, amount off. an amount break, matched but not clean.
+def reconcile(basis="quarter"):
+    rows = load(basis)
+    checks = 0
     exceptions = []
-    for l in ledger:
-        if l["entry_id"] in used_ledger:
-            continue
-        hit = None
-        for b in bank:
-            if b["txn_id"] in used_bank:
-                continue
-            if (b["counterparty"] == l["vendor"]
-                    and abs((b["_dt"] - l["_dt"]).days) <= DATE_TOLERANCE_DAYS):
-                hit = b; break
-        if hit:
-            diff = round(hit["_amt"] - l["_amt"], 2)
-            used_ledger.add(l["entry_id"]); used_bank.add(hit["txn_id"])
+
+    for r in rows:
+        tag = f"{r['region']} {r['period_end']}"
+
+        # 1. the constant currency build
+        checks += 1
+        built = r["reported_revenue"] + r["cc_adjustment"] + r["hedging_in_revenue"]
+        gap = round(built - r["cc_revenue"], 2)
+        if abs(gap) > DOLLAR_TOLERANCE:
             exceptions.append({
-                "type": "AMOUNT_MISMATCH", "vendor": l["vendor"], "account": l["account"],
-                "account_name": l["account_name"], "entry_id": l["entry_id"], "txn_id": hit["txn_id"],
-                "ledger_amount": l["_amt"], "bank_amount": hit["_amt"], "difference": diff,
-                "reference": l["reference"],
-                "detail": f"bank cleared {abs(diff):,.2f} {'over' if diff > 0 else 'under'} the booked amount",
+                "type": "CC_BUILD_DOES_NOT_TIE", "region": r["region"], "period": r["period_end"],
+                "amount": gap,
+                "detail": f"reported + cc adjustment + hedging = {built:,.0f}, "
+                          f"published cc revenues = {r['cc_revenue']:,.0f}, out by {gap:,.0f}",
             })
 
-    # duplicates inside the ledger itself
-    seen = {}
-    for l in ledger:
-        k = (l["vendor"], l["reference"], l["_amt"])
-        if k in seen and l["entry_id"] not in used_ledger:
+        # 2. the prior year build
+        checks += 1
+        built_py = r["py_reported_revenue"] + r["py_hedging_in_revenue"]
+        gap_py = round(built_py - r["py_revenue_less_hedging"], 2)
+        if abs(gap_py) > DOLLAR_TOLERANCE:
             exceptions.append({
-                "type": "DUPLICATE_IN_LEDGER", "vendor": l["vendor"], "account": l["account"],
-                "account_name": l["account_name"], "entry_id": l["entry_id"],
-                "ledger_amount": l["_amt"], "reference": l["reference"],
-                "detail": f"same vendor, reference and amount as {seen[k]}",
-            })
-            used_ledger.add(l["entry_id"])
-        else:
-            seen.setdefault(k, l["entry_id"])
-
-    # whatever is left on each side
-    for l in ledger:
-        if l["entry_id"] not in used_ledger:
-            exceptions.append({
-                "type": "IN_LEDGER_NOT_IN_BANK", "vendor": l["vendor"], "account": l["account"],
-                "account_name": l["account_name"], "entry_id": l["entry_id"],
-                "ledger_amount": l["_amt"], "reference": l["reference"],
-                "detail": "booked but nothing cleared the bank this period",
-            })
-    for b in bank:
-        if b["txn_id"] not in used_bank:
-            exceptions.append({
-                "type": "IN_BANK_NOT_IN_LEDGER", "vendor": b["counterparty"], "account": "?",
-                "account_name": "unbooked", "txn_id": b["txn_id"],
-                "bank_amount": b["_amt"], "reference": b["reference"],
-                "detail": "cleared the bank with no matching entry",
+                "type": "PRIOR_YEAR_BUILD_DOES_NOT_TIE", "region": r["region"], "period": r["period_end"],
+                "amount": gap_py,
+                "detail": f"prior year reported + hedging = {built_py:,.0f}, "
+                          f"published = {r['py_revenue_less_hedging']:,.0f}, out by {gap_py:,.0f}",
             })
 
-    # reference mismatches read as two halves. pair them back up by vendor and amount.
-    paired, drop = [], set()
-    for i, e in enumerate(exceptions):
-        if e["type"] != "IN_LEDGER_NOT_IN_BANK" or i in drop:
-            continue
-        for j, o in enumerate(exceptions):
-            if j in drop or o["type"] != "IN_BANK_NOT_IN_LEDGER":
-                continue
-            if o["vendor"] == e["vendor"] and abs(o["bank_amount"] - e["ledger_amount"]) <= AMOUNT_TOLERANCE:
-                paired.append({
-                    "type": "REFERENCE_MISMATCH", "vendor": e["vendor"], "account": e["account"],
-                    "account_name": e["account_name"], "entry_id": e["entry_id"], "txn_id": o["txn_id"],
-                    "ledger_amount": e["ledger_amount"], "bank_amount": o["bank_amount"],
-                    "reference": e["reference"], "bank_reference": o["reference"],
-                    "detail": f"amount and vendor agree, reference does not ({e['reference']} vs {o['reference']})",
-                })
-                drop.add(i); drop.add(j); break
-    exceptions = [e for i, e in enumerate(exceptions) if i not in drop] + paired
+        # 3. the reported growth rate
+        checks += 1
+        calc = r["reported_revenue"] / r["py_reported_revenue"] - 1
+        r["_calc_reported_change"] = calc
+        diff = calc - r["published_reported_change"]
+        if abs(diff) > ROUNDING_TOLERANCE:
+            exceptions.append({
+                "type": "REPORTED_CHANGE_OFF", "region": r["region"], "period": r["period_end"],
+                "amount": diff,
+                "detail": f"calculated {calc:.2%} against published {r['published_reported_change']:.0%}, "
+                          f"{abs(diff)*100:.1f} points apart",
+            })
 
-    return {"ledger_rows": len(ledger), "bank_rows": len(bank),
-            "matched": matched, "exceptions": exceptions}
+        # 4. the constant currency growth rate
+        checks += 1
+        calc_cc = r["cc_revenue"] / r["py_revenue_less_hedging"] - 1
+        r["_calc_cc_change"] = calc_cc
+        diff_cc = calc_cc - r["published_cc_change"]
+        if abs(diff_cc) > ROUNDING_TOLERANCE:
+            exceptions.append({
+                "type": "CC_CHANGE_OFF", "region": r["region"], "period": r["period_end"],
+                "amount": diff_cc,
+                "detail": f"calculated {calc_cc:.2%} against published {r['published_cc_change']:.0%}, "
+                          f"{abs(diff_cc)*100:.1f} points apart",
+            })
+
+        # 5. not arithmetic: is currency doing the talking this quarter
+        checks += 1
+        fx_weight = abs(r["cc_adjustment"]) / r["reported_revenue"]
+        if fx_weight > FX_MATERIAL:
+            exceptions.append({
+                "type": "CURRENCY_MOVED_THE_NUMBER", "region": r["region"], "period": r["period_end"],
+                "amount": r["cc_adjustment"],
+                "detail": f"currency is worth {r['cc_adjustment']:,.0f} on {r['reported_revenue']:,.0f} "
+                          f"of revenue ({fx_weight:.1%}); reported growth {calc:.1%} against "
+                          f"{calc_cc:.1%} before currency",
+            })
+
+    return {"rows": rows, "checks_run": checks, "exceptions": exceptions}
 
 
 if __name__ == "__main__":
-    r = reconcile()
-    print(f"{r['ledger_rows']} ledger rows, {r['bank_rows']} bank rows")
-    print(f"matched automatically: {len(r['matched'])}")
-    print(f"exceptions for review:  {len(r['exceptions'])}")
-    for e in r["exceptions"]:
-        print(f"  {e['type']:<24} {e['vendor']:<26} {e['detail']}")
+    out = reconcile()
+    print(f"{len(out['rows'])} region-quarters, {out['checks_run']} checks")
+    print(f"exceptions: {len(out['exceptions'])}")
+    for e in out["exceptions"]:
+        print(f"  {e['type']:<32} {e['region']:<6} {e['period']}  {e['detail']}")

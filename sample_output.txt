@@ -1,133 +1,135 @@
 
-------------------------------------------------------------------------------
-1. RECONCILIATION
-------------------------------------------------------------------------------
-ledger rows            43
-bank rows              43
-matched automatically  36  (84% of the ledger)
-exceptions raised      9
+----------------------------------------------------------------------------------------------
+1. TIE OUT. four arithmetic identities per region-quarter, checked by rule
+----------------------------------------------------------------------------------------------
+region-quarters      28   (4 regions, 7 quarters, 2025-03-31 to 2026-09-30)
+checks run           140
+arithmetic breaks    0
 
-------------------------------------------------------------------------------
-2. MEMORY. what each exception is handed, and what it is not
-------------------------------------------------------------------------------
-CONTEXT PAYLOAD for one exception, in full:
+Every published identity holds to the dollar. Constant currency revenues rebuild from
+reported plus the currency adjustment plus hedging; both growth rates reproduce from the
+underlying figures. That is what a tie-out looks like when it passes, and it is the
+reason the only things left to look at are judgement calls.
 
+----------------------------------------------------------------------------------------------
+2. WHAT IS LEFT. currency large enough to change how the quarter reads
+----------------------------------------------------------------------------------------------
+15 of 28 region-quarters flagged
+
+
+----------------------------------------------------------------------------------------------
+3. MEMORY. the entire input one exception gets
+----------------------------------------------------------------------------------------------
 {
   "exception": {
-    "type": "AMOUNT_MISMATCH",
-    "vendor": "Veritas Cloud",
-    "account": "6400",
-    "account_name": "Cloud infrastructure",
-    "entry_id": "JE-10419",
-    "txn_id": "BK-90119",
-    "ledger_amount": 91760.0,
-    "bank_amount": 92950.0,
-    "difference": 1190.0,
-    "reference": "INV-48248",
-    "detail": "bank cleared 1,190.00 over the booked amount"
+    "type": "CURRENCY_MOVED_THE_NUMBER",
+    "region": "EMEA",
+    "period": "2025-06-30",
+    "amount": -122664.0,
+    "detail": "currency is worth -122,664 on 3,538,175 of revenue (3.5%); reported growth 17.6% against 15.5% before currency"
   },
   "prior_dispositions": [
     {
-      "key": "Veritas Cloud|6400",
-      "vendor": "Veritas Cloud",
-      "account": "6400",
-      "break_type": "AMOUNT_MISMATCH",
-      "resolution": "Billed in USD, settled in GBP. Difference is FX, not a pricing error. Post to FX account.",
-      "resolved_by": "r.okafor",
-      "amount": null,
-      "closed_on": "2026-12-19"
+      "region": "EMEA",
+      "break_type": "CURRENCY_MOVED_THE_NUMBER",
+      "period": "2025-03-31",
+      "resolution": "Euro and sterling translation. Expected at this size, and it swings both ways. Keep the constant currency figure next to the reported one in the pack.",
+      "resolved_by": "a.mensah"
     }
   ],
-  "note": "1 prior break(s) on this pair, newest first"
+  "note": "1 earlier disposition(s), newest first"
 }
 
-That is everything the model sees. No ledger, no bank file, no other account.
+That is all of it. No table, no other region, no other quarter. The break,
+and how this region's same break was called before.
 
-------------------------------------------------------------------------------
-3. TRIAGE
-------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------
+4. QUARTER BY QUARTER
+----------------------------------------------------------------------------------------------
 
-  [AUTO-CLEARED] AMOUNT_MISMATCH - Harbour Lane Media  (-412.55)
-      bank cleared 412.55 under the booked amount
-      -> Under the 500 review threshold. Posted to the settlement difference account.
-      basis: rule, not memory
+  2025-03-31   3 flagged   0 clear themselves   3 to a person
+      [REVIEW]  APAC   first time this region has been flagged
+                a.mensah writes: Yen and won translation. Smaller than LATAM but worth a line when it i
+      [REVIEW]  EMEA   first time this region has been flagged
+                a.mensah writes: Euro and sterling translation. Expected at this size, and it swings bo
+      [REVIEW]  LATAM  first time this region has been flagged
+                r.okafor writes: Structural, not trading. LATAM prices in local currency across Brazil,
 
-  [AUTO-CLEARED] AMOUNT_MISMATCH - Veritas Cloud  (1,190.00)
-      bank cleared 1,190.00 over the booked amount
-      -> Billed in USD, settled in GBP. Difference is FX, not a pricing error. Post to FX account.
-      basis: seen before, closed by r.okafor
+  2025-06-30   2 flagged   2 clear themselves   0 to a person
+      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
+                called in 2025-03-31 by a.mensah
+      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
+                called in 2025-03-31 by r.okafor
 
-  [AUTO-CLEARED] AMOUNT_MISMATCH - Brightmark Agency  (-77.40)
-      bank cleared 77.40 under the booked amount
-      -> Under the 500 review threshold. Posted to the settlement difference account.
-      basis: rule, not memory
+  2025-09-30   2 flagged   2 clear themselves   0 to a person
+      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
+                called in 2025-03-31 by a.mensah
+      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
+                called in 2025-03-31 by r.okafor
 
-  [FOR REVIEW] DUPLICATE_IN_LEDGER - Veritas Cloud  (76,136.00)
-      same vendor, reference and amount as JE-10421
-      -> Looks like a double key. Needs AP to confirm before reversal.
-      basis: no prior on this pair
+  2025-12-31   1 flagged   1 clear themselves   0 to a person
+      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
+                called in 2025-03-31 by a.mensah
 
-  [AUTO-CLEARED] IN_LEDGER_NOT_IN_BANK - Castleford Studios  (142,000.00)
-      booked but nothing cleared the bank this period
-      -> Licensing accrual. Clears the following month on the signed delivery date.
-      basis: seen before, closed by t.oladuji
+  2026-03-31   3 flagged   3 clear themselves   0 to a person
+      [CLEARED] APAC   Yen and won translation. Smaller than LATAM but worth a line when it is 
+                called in 2025-03-31 by a.mensah
+      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
+                called in 2025-03-31 by a.mensah
+      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
+                called in 2025-03-31 by r.okafor
 
-  [AUTO-CLEARED] IN_BANK_NOT_IN_LEDGER - Pelham CDN  (23,850.00)
-      cleared the bank with no matching entry
-      -> Direct debit on the CDN contract. AP does not raise an invoice for it. Book to 6400 on sight.
-      basis: seen before, closed by a.mensah
+  2026-06-30   2 flagged   2 clear themselves   0 to a person
+      [CLEARED] EMEA   Euro and sterling translation. Expected at this size, and it swings both
+                called in 2025-03-31 by a.mensah
+      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
+                called in 2025-03-31 by r.okafor
 
-  [AUTO-CLEARED] IN_BANK_NOT_IN_LEDGER - Linden Facilities  (9,400.00)
-      cleared the bank with no matching entry
-      -> Quarterly service charge taken by direct debit. Expected. Book to 6900.
-      basis: seen before, closed by a.mensah
+  2026-09-30   2 flagged   2 clear themselves   0 to a person
+      [CLEARED] APAC   Yen and won translation. Smaller than LATAM but worth a line when it is 
+                called in 2025-03-31 by a.mensah
+      [CLEARED] LATAM  Structural, not trading. LATAM prices in local currency across Brazil, M
+                called in 2025-03-31 by r.okafor
 
-  [FOR REVIEW] REFERENCE_MISMATCH - Castleford Studios  (557,100.00)
-      amount and vendor agree, reference does not (INV-48238 vs BACS-5521)
-      -> No prior disposition on this vendor and account. A human decides, and the decision is written back.
-      basis: first time
+----------------------------------------------------------------------------------------------
+5. THE REVIEW BURDEN, AS THE STORE FILLS UP
+----------------------------------------------------------------------------------------------
+quarter         flagged  cleared   to a person
+2025-03-31            3        0             3
+2025-06-30            2        2             0
+2025-09-30            2        2             0
+2025-12-31            1        1             0
+2026-03-31            3        3             0
+2026-06-30            2        2             0
+2026-09-30            2        2             0
 
-  [FOR REVIEW] REFERENCE_MISMATCH - Brightmark Agency  (47,800.00)
-      amount and vendor agree, reference does not (INV-48267 vs ACH-0099431)
-      -> No prior disposition on this vendor and account. A human decides, and the decision is written back.
-      basis: first time
+total                15       12             3
 
-  cleared without a human: 6 of 9
-  on the reviewer's desk:  3 of 9
+3 calls were made by a person, once each. They then answered 12 later flags without anyone being asked again.
 
-------------------------------------------------------------------------------
-4. VARIANCE, with the timing breaks stripped out
-------------------------------------------------------------------------------
-account                       budget        actual     variance    driver
-Cloud infrastructure         505,000       649,016      144,016    volume
-Marketing                    640,000       764,800      124,800      rate
-Content licensing          1,850,000     1,813,300      -36,700    volume
-Payroll                      412,000       429,240       17,240    volume
-Professional fees             95,000        87,550       -7,450    volume
-Facilities                   180,000       182,400        2,400      rate
+----------------------------------------------------------------------------------------------
+6. THE BRIDGE. why revenue moved, year on year
+----------------------------------------------------------------------------------------------
+quarter ended 2026-09-30, USD thousands
 
-------------------------------------------------------------------------------
-5. WHAT THE REVIEWER READS
-------------------------------------------------------------------------------
+region       reported      change     organic    currency   hedging
+UCAN        5,628,215     556,434     558,194      -7,492     5,732
+EMEA        4,106,572     407,520     333,841     -22,863    96,542
+LATAM       1,602,603     231,690     164,791      53,448    13,451
+APAC        1,536,786     168,225     206,101     -50,803    12,927
 
-  Cloud infrastructure is 144,016 over budget on volume: 2,617 compute-units against 2,020 planned, at roughly the planned rate.
-      price       -4,040   volume      149,250   mix     -1,194   timing            0
+organic + currency + hedging = reported change, to the dollar, on all 28 region-quarters. Asserted before this printed.
 
-  Marketing is 124,800 over budget on rate: 47,800 per campaign against 40,000 planned, on 16 campaigns.
-      price      124,800   volume            0   mix          0   timing            0
+----------------------------------------------------------------------------------------------
+7. WHAT THE REVIEWER READS
+----------------------------------------------------------------------------------------------
 
-  Content licensing is 36,700 under budget on volume: 27 titles against 31 planned, at roughly the planned rate.
-      price       68,900   volume     -238,710   mix     -8,890   timing      142,000
+  Widest gap in the whole file, 2025-03-31:
+  LATAM grew 8% as reported and 27% before currency, held back by 243,068 of currency.
 
-  Payroll is 17,240 over budget on volume: 98 headcount-months against 96 planned, at roughly the planned rate.
-      price        8,480   volume        8,583   mix        177   timing            0
-
-------------------------------------------------------------------------------
-6. WRITE BACK. every human decision becomes next month's memory
-------------------------------------------------------------------------------
-  stored: Veritas Cloud / 6400 / DUPLICATE_IN_LEDGER
-  stored: Castleford Studios / 6100 / REFERENCE_MISMATCH
-  stored: Brightmark Agency / 6700 / REFERENCE_MISMATCH
-
-  Next close, those breaks arrive with their own history attached and clear themselves.
-------------------------------------------------------------------------------
+  Latest quarter:
+  APAC grew 12% as reported and 15% before currency, held back by 50,803 of currency.
+  EMEA grew 11% as reported and 9% before currency, flattered by 22,863 of currency.
+  LATAM grew 17% as reported and 12% before currency, flattered by 53,448 of currency.
+  UCAN grew 11%, and currency barely touched it (-7,492). The growth is trading.
+----------------------------------------------------------------------------------------------

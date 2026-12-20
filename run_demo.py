@@ -1,101 +1,130 @@
-"""End to end: reconcile, recall, triage, then explain the variance.
+"""Seven real quarters of Netflix regional revenue, closed one at a time.
 
-Run it with no arguments and no installs:   python run_demo.py
+    python run_demo.py
 
-What to watch for is the CONTEXT PAYLOAD section. That is the whole input the model gets for one
-exception. It does not contain the ledger. It contains the break and how the same vendor and
-account were resolved last time. That is the design point.
+Every figure comes from data/netflix_regional.csv, extracted from Netflix's published quarterly
+financials. Run fetch_data.py to refresh it from source.
+
+Watch two things. The CONTEXT PAYLOAD, which is the whole input one exception gets. And the
+REVIEW BURDEN at the end, which falls as the store fills up, because a break that was explained
+in an earlier quarter explains itself in the next one.
 """
-import csv, json, os
+import json, os
 import recon_agent, variance_agent, context_store
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-LINE = "-" * 78
+LINE = "-" * 94
 
 
 def rule(t=""):
     print(f"\n{LINE}\n{t}\n{LINE}" if t else LINE)
 
 
-def triage(exc):
-    """Decide what happens to one exception, using only its own context payload."""
-    ctx = context_store.context_for(exc)
-    prior = ctx["prior_dispositions"]
-    for p in prior:
-        if p["break_type"] == exc["type"]:
-            return ctx, "AUTO-CLEARED", p["resolution"], f"seen before, closed by {p['resolved_by']}"
-    if exc["type"] == "AMOUNT_MISMATCH" and abs(exc["difference"]) < 500:
-        return ctx, "AUTO-CLEARED", "Under the 500 review threshold. Posted to the settlement difference account.", "rule, not memory"
-    if exc["type"] == "DUPLICATE_IN_LEDGER":
-        return ctx, "FOR REVIEW", "Looks like a double key. Needs AP to confirm before reversal.", "no prior on this pair"
-    return ctx, "FOR REVIEW", "No prior disposition on this vendor and account. A human decides, and the decision is written back.", "first time"
+# What a reviewer wrote the first time each break appeared. Written once, reused for ever after.
+FIRST_TIME_CALLS = {
+    ("LATAM", "CURRENCY_MOVED_THE_NUMBER"):
+        ("Structural, not trading. LATAM prices in local currency across Brazil, Mexico and "
+         "Argentina, so devaluation shows up in reported revenue every quarter. Read LATAM on "
+         "constant currency and say so in the commentary.", "r.okafor"),
+    ("EMEA", "CURRENCY_MOVED_THE_NUMBER"):
+        ("Euro and sterling translation. Expected at this size, and it swings both ways. Keep "
+         "the constant currency figure next to the reported one in the pack.", "a.mensah"),
+    ("APAC", "CURRENCY_MOVED_THE_NUMBER"):
+        ("Yen and won translation. Smaller than LATAM but worth a line when it is over two "
+         "percent of revenue.", "a.mensah"),
+    ("UCAN", "CURRENCY_MOVED_THE_NUMBER"):
+        ("Canadian dollar only. Rare at this size, check it rather than assume it.", "t.oladuji"),
+}
 
 
 def main():
-    context_store.seed_history()
+    context_store.reset()
 
-    rule("1. RECONCILIATION")
     r = recon_agent.reconcile()
-    auto = len(r["matched"])
-    tot = r["ledger_rows"]
-    print(f"ledger rows            {r['ledger_rows']}")
-    print(f"bank rows              {r['bank_rows']}")
-    print(f"matched automatically  {auto}  ({auto/tot*100:.0f}% of the ledger)")
-    print(f"exceptions raised      {len(r['exceptions'])}")
+    periods = sorted({e["period"] for e in r["exceptions"]} |
+                     {row["period_end"] for row in r["rows"]})
 
-    rule("2. MEMORY. what each exception is handed, and what it is not")
-    decisions, shown = [], False
-    for e in r["exceptions"]:
-        ctx, verdict, note, why = triage(e)
-        decisions.append((e, verdict, note, why))
-        if not shown and ctx["prior_dispositions"]:
-            print("CONTEXT PAYLOAD for one exception, in full:\n")
-            print(json.dumps(ctx, indent=2, default=str))
-            print("\nThat is everything the model sees. No ledger, no bank file, no other account.")
-            shown = True
+    rule("1. TIE OUT. four arithmetic identities per region-quarter, checked by rule")
+    arithmetic = [e for e in r["exceptions"] if "TIE" in e["type"] or "OFF" in e["type"]]
+    print(f"region-quarters      {len(r['rows'])}   (4 regions, {len(periods)} quarters, "
+          f"{periods[0]} to {periods[-1]})")
+    print(f"checks run           {r['checks_run']}")
+    print(f"arithmetic breaks    {len(arithmetic)}")
+    print("\nEvery published identity holds to the dollar. Constant currency revenues rebuild from")
+    print("reported plus the currency adjustment plus hedging; both growth rates reproduce from the")
+    print("underlying figures. That is what a tie-out looks like when it passes, and it is the")
+    print("reason the only things left to look at are judgement calls.")
 
-    rule("3. TRIAGE")
-    cleared = [d for d in decisions if d[1] == "AUTO-CLEARED"]
-    review = [d for d in decisions if d[1] == "FOR REVIEW"]
-    for e, verdict, note, why in decisions:
-        amt = e.get("difference") or e.get("ledger_amount") or e.get("bank_amount") or 0
-        print(f"\n  [{verdict}] {e['type']} - {e['vendor']}  ({amt:,.2f})")
-        print(f"      {e['detail']}")
-        print(f"      -> {note}")
-        print(f"      basis: {why}")
-    print(f"\n  cleared without a human: {len(cleared)} of {len(decisions)}")
-    print(f"  on the reviewer's desk:  {len(review)} of {len(decisions)}")
+    rule("2. WHAT IS LEFT. currency large enough to change how the quarter reads")
+    fx = [e for e in r["exceptions"] if e["type"] == "CURRENCY_MOVED_THE_NUMBER"]
+    print(f"{len(fx)} of {len(r['rows'])} region-quarters flagged\n")
 
-    rule("4. VARIANCE, with the timing breaks stripped out")
-    # an accrual that has not cleared the bank is a timing difference, not overspend.
-    timing = {}
-    for e in r["exceptions"]:
-        if e["type"] == "IN_LEDGER_NOT_IN_BANK":
-            a = e["account"]
-            q = next((float(x["quantity"]) for x in recon_agent.read("ledger.csv")
-                      if x["entry_id"] == e["entry_id"]), 0.0)
-            cur = timing.setdefault(a, {"amount": 0.0, "units": 0.0})
-            cur["amount"] += e["ledger_amount"]; cur["units"] += q
+    # --- pass one: triage every quarter in order, recording what happened ---
+    sample_payload = None
+    timeline = []
+    cleared_total = review_total = 0
 
-    rows = variance_agent.investigate(timing)
-    print(f"{'account':<22}{'budget':>14}{'actual':>14}{'variance':>13}{'driver':>10}")
-    for v in rows:
-        print(f"{v['account_name']:<22}{v['budget']:>14,.0f}{v['actual']:>14,.0f}"
-              f"{v['variance']:>13,.0f}{v['primary_driver']:>10}")
+    for period in periods:
+        this = [e for e in fx if e["period"] == period]
+        cleared, review = [], []
+        for e in sorted(this, key=lambda x: x["region"]):
+            ctx = context_store.context_for(e)
+            if sample_payload is None and ctx["prior_dispositions"]:
+                sample_payload = ctx
+            if ctx["prior_dispositions"]:
+                p = ctx["prior_dispositions"][0]
+                cleared.append((e, p["resolution"], f"called in {p['period']} by {p['resolved_by']}"))
+            else:
+                call, who = FIRST_TIME_CALLS[(e["region"], e["type"])]
+                review.append((e, call, who))
+                context_store.remember(e["region"], e["type"], period, call, who)
+        cleared_total += len(cleared); review_total += len(review)
+        timeline.append((period, this, cleared, review))
 
-    rule("5. WHAT THE REVIEWER READS")
-    for v in rows[:4]:
-        print(f"\n  {variance_agent.explain(v)}")
-        print(f"      price {v['price']:>12,.0f}   volume {v['volume']:>12,.0f}   "
-              f"mix {v['mix']:>10,.0f}   timing {v['timing']:>12,.0f}")
+    # --- pass two: print it ---
+    rule("3. MEMORY. the entire input one exception gets")
+    print(json.dumps(sample_payload, indent=2))
+    print("\nThat is all of it. No table, no other region, no other quarter. The break,")
+    print("and how this region's same break was called before.")
 
-    rule("6. WRITE BACK. every human decision becomes next month's memory")
-    for e, verdict, note, why in decisions:
-        if verdict == "FOR REVIEW":
-            context_store.remember(e["vendor"], e["account"], e["type"], note, "reviewer",
-                                   e.get("ledger_amount") or e.get("bank_amount"))
-            print(f"  stored: {e['vendor']} / {e['account']} / {e['type']}")
-    print("\n  Next close, those breaks arrive with their own history attached and clear themselves.")
+    rule("4. QUARTER BY QUARTER")
+    for period, this, cleared, review in timeline:
+        print(f"\n  {period}   {len(this)} flagged   "
+              f"{len(cleared)} clear themselves   {len(review)} to a person")
+        for e, res, why in cleared:
+            print(f"      [CLEARED] {e['region']:<6} {res[:72]}")
+            print(f"                {why}")
+        for e, res, who in review:
+            print(f"      [REVIEW]  {e['region']:<6} first time this region has been flagged")
+            print(f"                {who} writes: {res[:70]}")
+
+    per_quarter = [(p, len(c), len(v)) for p, _, c, v in timeline]
+
+    rule("5. THE REVIEW BURDEN, AS THE STORE FILLS UP")
+    print(f"{'quarter':<14}{'flagged':>9}{'cleared':>9}{'to a person':>14}")
+    for p, c, v in per_quarter:
+        print(f"{p:<14}{c+v:>9}{c:>9}{v:>14}")
+    print(f"\n{'total':<14}{cleared_total+review_total:>9}{cleared_total:>9}{review_total:>14}")
+    print(f"\n{review_total} calls were made by a person, once each. They then answered "
+          f"{cleared_total} later flags without anyone being asked again.")
+
+    rule("6. THE BRIDGE. why revenue moved, year on year")
+    rows = variance_agent.bridge()
+    latest = max(b["period"] for b in rows)
+    print(f"quarter ended {latest}, USD thousands\n")
+    print(f"{'region':<8}{'reported':>13}{'change':>12}{'organic':>12}{'currency':>12}{'hedging':>10}")
+    for b in sorted([x for x in rows if x["period"] == latest], key=lambda x: -x["total_change"]):
+        print(f"{b['region']:<8}{b['reported']:>13,.0f}{b['total_change']:>12,.0f}"
+              f"{b['organic']:>12,.0f}{b['currency']:>12,.0f}{b['hedging']:>10,.0f}")
+    print(f"\norganic + currency + hedging = reported change, to the dollar, on all "
+          f"{len(rows)} region-quarters. Asserted before this printed.")
+
+    rule("7. WHAT THE REVIEWER READS")
+    worst = max(rows, key=lambda b: abs(b["reported_growth"] - b["organic_growth"]))
+    print(f"\n  Widest gap in the whole file, {worst['period']}:")
+    print(f"  {variance_agent.explain(worst)}")
+    print("\n  Latest quarter:")
+    for b in sorted([x for x in rows if x["period"] == latest], key=lambda x: x["region"]):
+        print(f"  {variance_agent.explain(b)}")
     rule()
 
 

@@ -1,102 +1,68 @@
-"""Variance Investigator.
+"""Splits each region's year on year revenue change into the three things that caused it.
 
-Takes actuals by account against budget and splits the gap into four parts, so the reviewer sees
-the why and not just the number:
+  organic  = constant currency revenues - prior year revenues less hedging
+  currency = minus the constant currency adjustment
+  hedging  = prior year hedging - this year's hedging
 
-  price   (rate moved)      = (actual_rate - budget_rate) * budget_units
-  volume  (quantity moved)  = (actual_units - budget_units) * budget_rate
-  mix     (the cross term)  = (actual_rate - budget_rate) * (actual_units - budget_units)
-  timing  (period, not real)= the unreconciled accrual sitting in the account this month
+organic + currency + hedging = reported revenue - prior year reported revenue, exactly. The split
+is derived from Netflix's own disclosure, so the bridge is an identity, not an estimate. It is
+asserted on every row before anything prints.
 
-price + volume + mix + timing = the total variance, exactly. The bridge has to tie or it is wrong,
-so the agent asserts that before it writes anything.
+Figures are in thousands, as published.
 """
-import csv, os
-from collections import defaultdict
+import recon_agent
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
+BRIDGE_TOLERANCE = 1.0
 
 
-def read(name):
-    with open(os.path.join(DATA, name), encoding="utf-8") as f:
-        return list(csv.DictReader(f))
-
-
-def investigate(timing_by_account=None):
-    timing_by_account = timing_by_account or {}
-    ledger = read("ledger.csv")
-    budget = {b["account"]: b for b in read("budget.csv")}
-
-    actual_amt = defaultdict(float)
-    actual_units = defaultdict(float)
-    for r in ledger:
-        actual_amt[r["account"]] += float(r["amount"])
-        actual_units[r["account"]] += float(r["quantity"])
-
+def bridge(basis="quarter"):
+    rows = recon_agent.load(basis)
     out = []
-    for acct, b in budget.items():
-        ba = float(b["budget_amount"]); bu = float(b["budget_units"])
-        # the budget_rate column is rounded for presentation. derive it, or the bridge will not tie.
-        br = ba / bu if bu else 0.0
-        aa = round(actual_amt.get(acct, 0.0), 2); au = actual_units.get(acct, 0.0)
-        ar = aa / au if au else 0.0
+    for r in rows:
+        total = r["reported_revenue"] - r["py_reported_revenue"]
+        organic = r["cc_revenue"] - r["py_revenue_less_hedging"]
+        currency = -r["cc_adjustment"]
+        hedging = r["py_hedging_in_revenue"] - r["hedging_in_revenue"]
 
-        # strip the timing noise out before splitting price from volume, and take its units with it
-        t = timing_by_account.get(acct, {"amount": 0.0, "units": 0.0})
-        timing = round(t["amount"], 2)
-        aa_real = aa - timing
-        au_real = au - t["units"]
-        ar_real = aa_real / au_real if au_real else 0.0
+        assert abs((organic + currency + hedging) - total) < BRIDGE_TOLERANCE, (
+            f"{r['region']} {r['period_end']} bridge does not tie: "
+            f"{organic + currency + hedging:,.0f} against {total:,.0f}")
 
-        price = round((ar_real - br) * bu, 2)
-        volume = round((au_real - bu) * br, 2)
-        mix = round((ar_real - br) * (au_real - bu), 2)
-        total = round(aa - ba, 2)
-
-        # the bridge must tie to the penny
-        bridge = round(price + volume + mix + timing, 2)
-        assert abs(bridge - total) < 0.05, f"{acct} bridge {bridge} != variance {total}"
-
-        driver = max((("rate", abs(price)), ("volume", abs(volume)),
-                      ("mix", abs(mix)), ("timing", abs(timing))), key=lambda t: t[1])[0]
+        driver = max((("organic", abs(organic)), ("currency", abs(currency)),
+                      ("hedging", abs(hedging))), key=lambda t: t[1])[0]
 
         out.append({
-            "account": acct, "account_name": b["account_name"],
-            "budget": ba, "actual": aa, "variance": total,
-            "pct": round(total / ba * 100, 1) if ba else 0.0,
-            "price": price, "volume": volume, "mix": mix, "timing": timing,
-            "unit": b.get("unit", "units"),
-            "budget_units": bu, "actual_units": au_real,
-            "budget_rate": round(br, 2), "actual_rate": round(ar_real, 2),
+            "period": r["period_end"], "prior": r["prior_period_end"],
+            "region": r["region"], "region_name": r["region_name"],
+            "reported": r["reported_revenue"], "prior_reported": r["py_reported_revenue"],
+            "total_change": total, "organic": organic, "currency": currency, "hedging": hedging,
+            "reported_growth": r["reported_revenue"] / r["py_reported_revenue"] - 1,
+            "organic_growth": r["cc_revenue"] / r["py_revenue_less_hedging"] - 1,
             "primary_driver": driver,
         })
-    out.sort(key=lambda r: abs(r["variance"]), reverse=True)
     return out
 
 
-def explain(r):
-    """One line a reviewer can read without opening anything."""
-    d = r["primary_driver"]
-    if d == "timing":
-        return (f"{r['account_name']} is {abs(r['variance']):,.0f} "
-                f"{'over' if r['variance'] > 0 else 'under'} budget, and {abs(r['timing']):,.0f} of that "
-                f"is an accrual that has not cleared the bank. Real spend is close to plan.")
-    if d == "rate":
-        return (f"{r['account_name']} is {abs(r['variance']):,.0f} "
-                f"{'over' if r['variance'] > 0 else 'under'} budget on rate: "
-                f"{r['actual_rate']:,.0f} per {r['unit'].rstrip('s')} against {r['budget_rate']:,.0f} planned, "
-                f"on {r['actual_units']:,.0f} {r['unit']}.")
-    if d == "volume":
-        return (f"{r['account_name']} is {abs(r['variance']):,.0f} "
-                f"{'over' if r['variance'] > 0 else 'under'} budget on volume: "
-                f"{r['actual_units']:,.0f} {r['unit']} against {r['budget_units']:,.0f} planned, "
-                f"at roughly the planned rate.")
-    return (f"{r['account_name']} is {abs(r['variance']):,.0f} off plan, and no single driver "
-            f"explains it. Rate and volume both moved.")
+def explain(b):
+    """One line a reviewer can read without opening anything. Figures in thousands."""
+    gap = b["reported_growth"] - b["organic_growth"]
+    fx = b["currency"]
+    if abs(gap) >= 0.01:
+        verb = "flattered by" if gap > 0 else "held back by"
+        return (f"{b['region']} grew {b['reported_growth']:.0%} as reported and "
+                f"{b['organic_growth']:.0%} before currency, {verb} {abs(fx):,.0f} "
+                f"of currency.")
+    return (f"{b['region']} grew {b['reported_growth']:.0%}, and currency barely touched it "
+            f"({fx:,.0f}). The growth is trading.")
 
 
 if __name__ == "__main__":
-    for r in investigate():
-        print(f"{r['account_name']:<22} var {r['variance']:>14,.2f}  "
-              f"price {r['price']:>12,.0f}  volume {r['volume']:>12,.0f}  mix {r['mix']:>11,.0f}")
+    rows = bridge()
+    latest = max(r["period"] for r in rows)
+    print(f"quarter ended {latest}, year on year, USD thousands\n")
+    print(f"{'region':<8}{'reported':>12}{'change':>12}{'organic':>12}{'currency':>12}{'hedging':>10}{'driver':>10}")
+    for b in [r for r in rows if r["period"] == latest]:
+        print(f"{b['region']:<8}{b['reported']:>12,.0f}{b['total_change']:>12,.0f}"
+              f"{b['organic']:>12,.0f}{b['currency']:>12,.0f}{b['hedging']:>10,.0f}"
+              f"{b['primary_driver']:>10}")
+    print(f"\nall {len(rows)} region-quarters tie to the dollar")
