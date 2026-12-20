@@ -1,0 +1,7 @@
+account,account_name,unit,budget_amount,budget_units,budget_rate
+6000,Payroll,headcount-months,412000.32,96,4291.67
+6100,Content licensing,titles,1850000.02,31,59677.42
+6400,Cloud infrastructure,compute-units,505000.00,2020,250.00
+6700,Marketing,campaigns,640000.00,16,40000.00
+6800,Professional fees,matters,95000.00,19,5000.00
+6900,Facilities,sites,180000.00,6,30000.00

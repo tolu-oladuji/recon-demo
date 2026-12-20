@@ -1,0 +1,133 @@
+
+------------------------------------------------------------------------------
+1. RECONCILIATION
+------------------------------------------------------------------------------
+ledger rows            43
+bank rows              43
+matched automatically  36  (84% of the ledger)
+exceptions raised      9
+
+------------------------------------------------------------------------------
+2. MEMORY. what each exception is handed, and what it is not
+------------------------------------------------------------------------------
+CONTEXT PAYLOAD for one exception, in full:
+
+{
+  "exception": {
+    "type": "AMOUNT_MISMATCH",
+    "vendor": "Veritas Cloud",
+    "account": "6400",
+    "account_name": "Cloud infrastructure",
+    "entry_id": "JE-10419",
+    "txn_id": "BK-90119",
+    "ledger_amount": 91760.0,
+    "bank_amount": 92950.0,
+    "difference": 1190.0,
+    "reference": "INV-48248",
+    "detail": "bank cleared 1,190.00 over the booked amount"
+  },
+  "prior_dispositions": [
+    {
+      "key": "Veritas Cloud|6400",
+      "vendor": "Veritas Cloud",
+      "account": "6400",
+      "break_type": "AMOUNT_MISMATCH",
+      "resolution": "Billed in USD, settled in GBP. Difference is FX, not a pricing error. Post to FX account.",
+      "resolved_by": "r.okafor",
+      "amount": null,
+      "closed_on": "2026-12-19"
+    }
+  ],
+  "note": "1 prior break(s) on this pair, newest first"
+}
+
+That is everything the model sees. No ledger, no bank file, no other account.
+
+------------------------------------------------------------------------------
+3. TRIAGE
+------------------------------------------------------------------------------
+
+  [AUTO-CLEARED] AMOUNT_MISMATCH - Harbour Lane Media  (-412.55)
+      bank cleared 412.55 under the booked amount
+      -> Under the 500 review threshold. Posted to the settlement difference account.
+      basis: rule, not memory
+
+  [AUTO-CLEARED] AMOUNT_MISMATCH - Veritas Cloud  (1,190.00)
+      bank cleared 1,190.00 over the booked amount
+      -> Billed in USD, settled in GBP. Difference is FX, not a pricing error. Post to FX account.
+      basis: seen before, closed by r.okafor
+
+  [AUTO-CLEARED] AMOUNT_MISMATCH - Brightmark Agency  (-77.40)
+      bank cleared 77.40 under the booked amount
+      -> Under the 500 review threshold. Posted to the settlement difference account.
+      basis: rule, not memory
+
+  [FOR REVIEW] DUPLICATE_IN_LEDGER - Veritas Cloud  (76,136.00)
+      same vendor, reference and amount as JE-10421
+      -> Looks like a double key. Needs AP to confirm before reversal.
+      basis: no prior on this pair
+
+  [AUTO-CLEARED] IN_LEDGER_NOT_IN_BANK - Castleford Studios  (142,000.00)
+      booked but nothing cleared the bank this period
+      -> Licensing accrual. Clears the following month on the signed delivery date.
+      basis: seen before, closed by t.oladuji
+
+  [AUTO-CLEARED] IN_BANK_NOT_IN_LEDGER - Pelham CDN  (23,850.00)
+      cleared the bank with no matching entry
+      -> Direct debit on the CDN contract. AP does not raise an invoice for it. Book to 6400 on sight.
+      basis: seen before, closed by a.mensah
+
+  [AUTO-CLEARED] IN_BANK_NOT_IN_LEDGER - Linden Facilities  (9,400.00)
+      cleared the bank with no matching entry
+      -> Quarterly service charge taken by direct debit. Expected. Book to 6900.
+      basis: seen before, closed by a.mensah
+
+  [FOR REVIEW] REFERENCE_MISMATCH - Castleford Studios  (557,100.00)
+      amount and vendor agree, reference does not (INV-48238 vs BACS-5521)
+      -> No prior disposition on this vendor and account. A human decides, and the decision is written back.
+      basis: first time
+
+  [FOR REVIEW] REFERENCE_MISMATCH - Brightmark Agency  (47,800.00)
+      amount and vendor agree, reference does not (INV-48267 vs ACH-0099431)
+      -> No prior disposition on this vendor and account. A human decides, and the decision is written back.
+      basis: first time
+
+  cleared without a human: 6 of 9
+  on the reviewer's desk:  3 of 9
+
+------------------------------------------------------------------------------
+4. VARIANCE, with the timing breaks stripped out
+------------------------------------------------------------------------------
+account                       budget        actual     variance    driver
+Cloud infrastructure         505,000       649,016      144,016    volume
+Marketing                    640,000       764,800      124,800      rate
+Content licensing          1,850,000     1,813,300      -36,700    volume
+Payroll                      412,000       429,240       17,240    volume
+Professional fees             95,000        87,550       -7,450    volume
+Facilities                   180,000       182,400        2,400      rate
+
+------------------------------------------------------------------------------
+5. WHAT THE REVIEWER READS
+------------------------------------------------------------------------------
+
+  Cloud infrastructure is 144,016 over budget on volume: 2,617 compute-units against 2,020 planned, at roughly the planned rate.
+      price       -4,040   volume      149,250   mix     -1,194   timing            0
+
+  Marketing is 124,800 over budget on rate: 47,800 per campaign against 40,000 planned, on 16 campaigns.
+      price      124,800   volume            0   mix          0   timing            0
+
+  Content licensing is 36,700 under budget on volume: 27 titles against 31 planned, at roughly the planned rate.
+      price       68,900   volume     -238,710   mix     -8,890   timing      142,000
+
+  Payroll is 17,240 over budget on volume: 98 headcount-months against 96 planned, at roughly the planned rate.
+      price        8,480   volume        8,583   mix        177   timing            0
+
+------------------------------------------------------------------------------
+6. WRITE BACK. every human decision becomes next month's memory
+------------------------------------------------------------------------------
+  stored: Veritas Cloud / 6400 / DUPLICATE_IN_LEDGER
+  stored: Castleford Studios / 6100 / REFERENCE_MISMATCH
+  stored: Brightmark Agency / 6700 / REFERENCE_MISMATCH
+
+  Next close, those breaks arrive with their own history attached and clear themselves.
+------------------------------------------------------------------------------

@@ -1,0 +1,44 @@
+entry_id,post_date,account,account_name,vendor,reference,quantity,unit,amount
+JE-10401,2026-11-22,6000,Payroll,Quarry Payroll Services,INV-48202,17,headcount-months,74460.00
+JE-10402,2026-11-02,6000,Payroll,Quarry Payroll Services,INV-48204,38,headcount-months,166440.00
+JE-10403,2026-11-02,6000,Payroll,Quarry Payroll Services,INV-48205,7,headcount-months,30660.00
+JE-10404,2026-11-03,6000,Payroll,Quarry Payroll Services,INV-48209,36,headcount-months,157680.00
+JE-10405,2026-11-11,6100,Content licensing,Castleford Studios,INV-48212,1,titles,61900.00
+JE-10406,2026-11-27,6100,Content licensing,Northwind Post,INV-48215,3,titles,185700.00
+JE-10407,2026-11-22,6100,Content licensing,Harbour Lane Media,INV-48218,2,titles,123800.00
+JE-10408,2026-11-15,6100,Content licensing,Castleford Studios,INV-48221,3,titles,185700.00
+JE-10409,2026-11-19,6100,Content licensing,Northwind Post,INV-48225,1,titles,61900.00
+JE-10410,2026-11-17,6100,Content licensing,Harbour Lane Media,INV-48227,2,titles,123800.00
+JE-10411,2026-11-26,6100,Content licensing,Harbour Lane Media,INV-48228,2,titles,123800.00
+JE-10412,2026-11-06,6100,Content licensing,Harbour Lane Media,INV-48232,1,titles,61900.00
+JE-10413,2026-11-22,6100,Content licensing,Northwind Post,INV-48235,2,titles,123800.00
+JE-10414,2026-11-04,6100,Content licensing,Castleford Studios,INV-48238,9,titles,557100.00
+JE-10415,2026-11-11,6100,Content licensing,Castleford Studios,INV-48241,1,titles,61900.00
+JE-10416,2026-11-22,6400,Cloud infrastructure,Veritas Cloud,INV-48243,394,compute-units,97712.00
+JE-10417,2026-11-25,6400,Cloud infrastructure,Veritas Cloud,INV-48246,205,compute-units,50840.00
+JE-10418,2026-11-07,6400,Cloud infrastructure,Veritas Cloud,INV-48247,340,compute-units,84320.00
+JE-10419,2026-11-20,6400,Cloud infrastructure,Veritas Cloud,INV-48248,370,compute-units,91760.00
+JE-10420,2026-11-13,6400,Cloud infrastructure,Pelham CDN,INV-48250,280,compute-units,69440.00
+JE-10421,2026-11-20,6400,Cloud infrastructure,Veritas Cloud,INV-48251,307,compute-units,76136.00
+JE-10422,2026-11-03,6400,Cloud infrastructure,Veritas Cloud,INV-48255,166,compute-units,41168.00
+JE-10423,2026-11-03,6400,Cloud infrastructure,Pelham CDN,INV-48259,248,compute-units,61504.00
+JE-10424,2026-11-09,6700,Marketing,Brightmark Agency,INV-48262,1,campaigns,47800.00
+JE-10425,2026-11-09,6700,Marketing,Brightmark Agency,INV-48264,2,campaigns,95600.00
+JE-10426,2026-11-16,6700,Marketing,Orchard Media Buying,INV-48265,4,campaigns,191200.00
+JE-10427,2026-11-25,6700,Marketing,Brightmark Agency,INV-48267,1,campaigns,47800.00
+JE-10428,2026-11-13,6700,Marketing,Orchard Media Buying,INV-48268,1,campaigns,47800.00
+JE-10429,2026-11-11,6700,Marketing,Brightmark Agency,INV-48270,3,campaigns,143400.00
+JE-10430,2026-11-06,6700,Marketing,Brightmark Agency,INV-48271,2,campaigns,95600.00
+JE-10431,2026-11-12,6700,Marketing,Brightmark Agency,INV-48273,1,campaigns,47800.00
+JE-10432,2026-11-04,6700,Marketing,Orchard Media Buying,INV-48276,1,campaigns,47800.00
+JE-10433,2026-11-09,6800,Professional fees,Ashgrove Legal,INV-48280,1,matters,5150.00
+JE-10434,2026-11-27,6800,Professional fees,Ashgrove Legal,INV-48284,6,matters,30900.00
+JE-10435,2026-11-18,6800,Professional fees,Ashgrove Legal,INV-48285,2,matters,10300.00
+JE-10436,2026-11-18,6800,Professional fees,Ashgrove Legal,INV-48287,2,matters,10300.00
+JE-10437,2026-11-10,6800,Professional fees,Ashgrove Legal,INV-48291,4,matters,20600.00
+JE-10438,2026-11-26,6800,Professional fees,Ashgrove Legal,INV-48294,2,matters,10300.00
+JE-10439,2026-11-02,6900,Facilities,Linden Facilities,INV-48297,2,sites,60800.00
+JE-10440,2026-11-05,6900,Facilities,Linden Facilities,INV-48301,1,sites,30400.00
+JE-10441,2026-11-08,6900,Facilities,Linden Facilities,INV-48303,3,sites,91200.00
+JE-10999,2026-11-28,6100,Content licensing,Castleford Studios,INV-ACCR-01,2,titles,142000.00
+JE-11001,2026-11-20,6400,Cloud infrastructure,Veritas Cloud,INV-48251,307,compute-units,76136.00
